@@ -146,11 +146,11 @@
         <div class="mx-auto mt-auto grid w-full max-w-7xl gap-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-10 md:grid-cols-12 md:items-end md:gap-10 md:pb-16">
           <ul id="cover-teasers" class="hidden md:col-span-4 md:block md:space-y-5"></ul>
           <div class="order-1 text-center md:order-none md:col-span-4">
-            <p class="reveal font-sans text-[10px] uppercase tracking-[0.4em] text-gold">Exclusive</p>
-            <h2 class="reveal reveal-delay-1 mt-2 font-serif text-[2.4rem] font-light italic leading-[0.95] [text-shadow:0_2px_18px_rgba(0,0,0,.45)] sm:mt-3 sm:text-6xl" data-bind="namesDisplay"></h2>
+            <p class="reveal font-sans text-[10px] uppercase tracking-[0.4em] text-gold">Save the Date</p>
+            <h2 class="reveal reveal-delay-1 mt-2 font-serif text-[2.4rem] font-light italic leading-[0.95] [text-shadow:0_2px_18px_rgba(0,0,0,.45)] sm:mt-3 sm:text-6xl" data-bind="dateDisplay"></h2>
           </div>
           <div class="reveal reveal-delay-2 order-2 text-center md:order-none md:col-span-4 md:text-right">
-            <p class="font-display text-2xl" data-bind="dateDisplay"></p>
+            <p class="font-display text-2xl">Muhurtham <span class="text-gold">·</span> <span data-bind="muhurtham"></span></p>
             <p class="mt-1 text-[11px] uppercase tracking-[0.35em] text-white/80" data-bind="location"></p>
           </div>
         </div>
@@ -326,6 +326,7 @@
     partner2: 'Sarwesh Reddy',
     monogram: 'A & S',
     dateDisplay: 'December 13th, 2026',
+    muhurtham: '11:48 AM',
     location: 'Warangal, Telangana',
 
     // Countdown target (ISO format, with India time zone offset)
