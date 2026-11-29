@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF8F5" />
-  <title>Anusha Weds Sarwesh — The Wedding Issue</title>
+  <title>Anusha Weds Sarwesh — The Forever Issue</title>
   <meta name="description" content="You're invited! Anusha & Sarwesh Reddy · December 13th, 2026 · Warangal." />
   <!-- Link preview (WhatsApp, iMessage, etc.) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Anusha Weds Sarwesh — The Wedding Issue" />
+  <meta property="og:title" content="Anusha Weds Sarwesh — The Forever Issue" />
   <meta property="og:description" content="You're invited! December 13th, 2026 · Warangal." />
   <meta property="og:image" content="https://lh3.googleusercontent.com/d/1JOVslnTs3tsu45Lhh_CVOnpeeQgp-_uK=w1200" />
   <meta property="og:url" content="https://sarweshreddyb.github.io/wedding-magazine/" />
@@ -338,7 +338,7 @@
   const CONFIG = {
     // ---- Masthead & couple ----
     masthead: ['Anusha', 'weds', 'Sarwesh'],   // big cover title: top line, small gold middle word, bottom line
-    issueTitle: 'The Wedding Issue',
+    issueTitle: 'The Forever Issue',
     issueVolume: 'Vol. 01 — No. 01',
     issueMonth: 'December 2026',
     issuePrice: 'Priceless',
@@ -525,7 +525,7 @@
     // Leave empty to open WhatsApp without a pre-selected contact.
     rsvpWhatsAppNumber: '',
     rsvpMessage: "Hi! I'd love to RSVP for Anusha & Sarwesh's wedding.",
-    shareMessage: "You're invited! Read The Wedding Issue — Anusha & Sarwesh, Dec 13th, Warangal:",
+    shareMessage: "You're invited! Read The Forever Issue — Anusha & Sarwesh, Dec 13th, Warangal:",
     countdownDoneText: 'Just married.',
     signoff: 'Thank you for being part of our story.',
   };
@@ -721,7 +721,7 @@
     }
     const icsText = s => String(s).replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
     const ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Wedding Issue//EN', 'BEGIN:VEVENT',
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Forever Issue//EN', 'BEGIN:VEVENT',
       `UID:${start}-${ev.name.replace(/\W/g, '')}@wedding-magazine`, `DTSTAMP:${calStamp(Date.now())}`,
       `DTSTART:${start}`, `DTEND:${end}`, `SUMMARY:${icsText(title)}`,
       `LOCATION:${icsText(ev.venue)}`, `DESCRIPTION:${icsText(details)}`, `URL:${ev.mapUrl}`,

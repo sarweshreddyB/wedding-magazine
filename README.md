@@ -1,4 +1,4 @@
-# The Wedding Issue — Anusha & Sarwesh Reddy
+# The Forever Issue — Anusha & Sarwesh Reddy
 
 A single-page digital wedding magazine. December 13th, 2026 · Warangal.
 
