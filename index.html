@@ -197,6 +197,16 @@
             <p class="reveal font-serif text-2xl italic" data-bind="storySignoff"></p>
           </div>
         </div>
+
+        <!-- Milestones timeline -->
+        <div class="mt-24 sm:mt-32">
+          <div class="reveal mb-10 flex items-center gap-4 sm:mb-14">
+            <span class="h-px flex-1 bg-charcoal/15"></span>
+            <p class="text-[11px] uppercase tracking-[0.35em] text-gold">The Milestones</p>
+            <span class="h-px flex-1 bg-charcoal/15"></span>
+          </div>
+          <ol id="timeline" class="relative ml-1 grid gap-10 border-l border-gold/40 pl-8 md:ml-0 md:grid-cols-5 md:gap-8 md:border-l-0 md:border-t md:pl-0 md:pt-10"></ol>
+        </div>
       </div>
     </section>
 
@@ -244,6 +254,13 @@
     <!-- ============ BACK COVER ============ -->
     <section id="rsvp" class="bg-charcoal px-4 py-16 sm:py-24 text-white sm:px-8 md:py-36">
       <div class="mx-auto max-w-5xl text-center">
+        <!-- Poem -->
+        <div class="mb-20 sm:mb-28">
+          <p class="reveal text-[11px] uppercase tracking-[0.4em] text-gold" data-bind="poemTitle"></p>
+          <div id="poem" class="reveal mx-auto mt-8 max-w-2xl font-serif text-[1.6rem] font-light italic leading-snug text-white/90 sm:text-3xl"></div>
+          <div class="mx-auto mt-12 h-px w-16 bg-gold"></div>
+        </div>
+
         <p class="reveal text-[11px] uppercase tracking-[0.4em] text-gold">The Back Cover</p>
         <h2 class="reveal mt-6 font-display text-4xl sm:text-6xl">Counting down <span class="font-serif font-light italic">to forever</span></h2>
 
@@ -318,22 +335,44 @@
     coverImageMobile: '1GrwouRxeqYOZ4iVc2GjMz6yYA75tTIQX',  // TCP05740 — portrait shot for phones
     coverFocus: '70% 55%',                                   // which part of the desktop photo stays in view
     coverTeasers: [
-      { kicker: 'The Proposal', line: 'How one ordinary evening became forever' },
+      { kicker: 'Since 2011', line: 'From childhood glances to forever' },
       { kicker: 'Haldi to Sangeet', line: 'Inside the most colourful week of the year' },
-      { kicker: 'Muhurtham', line: '11:48 AM — the moment that changes everything' },
+      { kicker: 'Muhurtham', line: "11:48 AM — the moment we've waited twelve years for" },
     ],
 
     // ---- Chapter 01: Editor's Note & Our Story ----
-    storyKicker: "A Letter from the Editors",
-    storyHeadline: 'Two stories, one beautiful chapter.',
+    storyKicker: 'A Letter from Anusha & Sarwesh',
+    storyHeadline: 'From childhood glances to forever.',
     storyParagraphs: [
-      "It began the way the best stories do — quietly, without warning. A conversation that ran longer than planned, a laugh that felt familiar, and the slow realisation that some people simply feel like home.",
-      "Through long calls, shared playlists, family dinners and a hundred small adventures, we found a rhythm that was entirely our own. Every season taught us something new about patience, joy and choosing each other.",
-      "Now, surrounded by the people we love most, we're writing the next page in Warangal. This issue is our invitation — to celebrate, to dance, and to be part of the story.",
+      "Our story began in July 2011, when we saw each other for the very first time — two kids still figuring out the world, with no idea that a simple glance would turn into a lifetime.",
+      "On 22nd January 2015, still young but completely certain, we made each other a promise: to stay together for the rest of our lives.",
+      "In the years since, we have grown up side by side. We've celebrated every high, held each other through every low, and pushed one another, every single day, to become better people.",
+      "This May, our families blessed us at our engagement. And now, after twelve years of waiting and dreaming, the day we've always imagined is finally here — and we would be honoured to have you with us as our forever begins.",
     ],
-    pullQuote: 'Some people simply feel like home.',
-    pullQuoteBy: '— Anusha & Sarwesh',
-    storySignoff: 'With love, A & S',
+    pullQuote: 'A love so quiet, yet deeply seen.',
+    pullQuoteBy: '— Twelve years, and counting',
+    storySignoff: 'With love, Anusha & Sarwesh',
+    togetherSince: '2015',
+
+    // Milestones timeline (shown under the story)
+    timeline: [
+      { date: 'July 2011', title: 'The First Glance', text: 'Where it all began — seeing each other for the very first time.' },
+      { date: '22 January 2015', title: 'The Promise', text: 'Still young, yet completely certain, we chose each other for the rest of our lives.' },
+      { date: '2015 — 2026', title: 'Growing Together', text: 'Through every happy and difficult moment, helping each other grow, every single day.' },
+      { date: '1 May 2026', title: 'The Engagement', text: 'Garlands, rings and the blessings of both our families.' },
+      { date: '13 December 2026', title: 'Forever Begins', text: 'Surrounded by the people we love most, we become husband and wife.' },
+    ],
+
+    // Poem (shown on the back cover, above the countdown)
+    poemTitle: 'Twelve Years in the Making',
+    poemLines: [
+      'Twelve years of laughter, tears, and everything in between —',
+      'a love so quiet, yet deeply seen.',
+      'Through every season, we held on tight,',
+      'turning little moments into a lifetime.',
+      'Now, hand in hand, we step into forever:',
+      'Anusha & Sarwesh — always, and together.',
+    ],
     collageImages: [
       '1FQmba2E-7CJx1_noqaASAflI9vhnMcxD',  // TCP04641
       '1cldNyKu3EE_W6gHI07nPKBEzcJRVP7cg',  // TCP05779
@@ -511,7 +550,19 @@
     <div class="absolute ${collagePos[i]} overflow-hidden bg-[#EDE6DA] ${i === 2 ? 'ring-8 ring-ivory' : ''}">
       <img src="${esc(photo(src, 900))}" alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover ${i % 2 ? '' : 'grayscale'} transition duration-700 hover:grayscale-0" onerror="${imgFallback}">
     </div>`).join('') +
-    `<span class="absolute -bottom-8 right-0 z-40 font-display text-sm italic text-gold">Est. ${new Date(CONFIG.weddingDateTime).getFullYear()}</span>`;
+    `<span class="absolute -bottom-8 right-0 z-40 font-display text-sm italic text-gold">Together since ${esc(CONFIG.togetherSince)}</span>`;
+
+  // Timeline
+  $('#timeline').innerHTML = CONFIG.timeline.map((m, i) => `
+    <li class="reveal reveal-delay-${Math.min(i, 3)} relative">
+      <span class="absolute -left-[37px] top-1.5 h-2.5 w-2.5 rounded-full bg-gold ring-4 ring-ivory md:-top-[45px] md:left-0"></span>
+      <p class="font-display text-sm italic text-gold">${esc(m.date)}</p>
+      <h4 class="mt-2 font-display text-2xl">${esc(m.title)}</h4>
+      <p class="mt-2 font-serif text-lg leading-snug text-charcoal/70">${esc(m.text)}</p>
+    </li>`).join('');
+
+  // Poem (lines grouped in couplets)
+  $('#poem').innerHTML = CONFIG.poemLines.map((l, i) => `<p class="${i % 2 === 0 && i > 0 ? 'mt-6' : ''}">${esc(l)}</p>`).join('');
 
   // ---------- Chapter 02 ----------
   $('#films-grid').innerHTML = CONFIG.films.map((f, i) => `
