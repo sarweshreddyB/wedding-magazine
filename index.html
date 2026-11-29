@@ -4,8 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF8F5" />
-  <title>The Wedding Issue</title>
-  <meta name="description" content="A digital wedding magazine." />
+  <title>Anusha Weds Sarwesh — The Wedding Issue</title>
+  <meta name="description" content="You're invited! Anusha & Sarwesh Reddy · December 13th, 2026 · Warangal." />
+  <!-- Link preview (WhatsApp, iMessage, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Anusha Weds Sarwesh — The Wedding Issue" />
+  <meta property="og:description" content="You're invited! December 13th, 2026 · Warangal." />
+  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1JOVslnTs3tsu45Lhh_CVOnpeeQgp-_uK=w1200" />
+  <meta property="og:url" content="https://sarweshreddyb.github.io/wedding-magazine/" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -140,7 +146,8 @@
             <span class="hidden sm:inline" data-bind="issueMonth"></span>
             <span data-bind="issuePrice"></span>
           </div>
-          <h1 class="reveal mt-4 break-words text-center font-display font-black uppercase leading-[0.85] tracking-tight text-[16vw] md:text-[11vw] xl:text-[10rem]" data-bind="masthead"></h1>
+          <h1 id="masthead" class="reveal mt-5 text-center font-display font-black uppercase leading-[0.82] tracking-tight text-[14.5vw] [text-shadow:0_4px_30px_rgba(0,0,0,.25)] md:text-[9vw] xl:text-[8.5rem]"></h1>
+          <p class="reveal reveal-delay-1 mt-4 text-center text-[10px] font-medium uppercase tracking-[0.5em] text-white/85 sm:text-xs" data-bind="issueTitle"></p>
         </div>
 
         <div class="mx-auto mt-auto grid w-full max-w-7xl gap-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-10 md:grid-cols-12 md:items-end md:gap-10 md:pb-16">
@@ -256,7 +263,7 @@
       <footer class="mx-auto mt-20 max-w-7xl sm:mt-28 border-t border-white/10 pt-10 text-center">
         <p class="font-display text-5xl sm:text-7xl" data-bind="monogram"></p>
         <p class="mt-6 font-serif text-xl italic text-white/70" data-bind="signoff"></p>
-        <p class="mt-10 text-[10px] uppercase tracking-[0.35em] text-white/40"><span data-bind="masthead"></span> · <span data-bind="issueMonth"></span> · <span data-bind="location"></span></p>
+        <p class="mt-10 text-[10px] uppercase tracking-[0.35em] text-white/40"><span data-bind="issueTitle"></span> · <span data-bind="issueMonth"></span> · <span data-bind="location"></span></p>
       </footer>
     </section>
   </main>
@@ -287,7 +294,8 @@
      ===================================================================== */
   const CONFIG = {
     // ---- Masthead & couple ----
-    masthead: 'The Wedding Issue',
+    masthead: ['Anusha', 'weds', 'Sarwesh'],   // big cover title: top line, small gold middle word, bottom line
+    issueTitle: 'The Wedding Issue',
     issueVolume: 'Vol. 01 — No. 01',
     issueMonth: 'December 2026',
     issuePrice: 'Priceless',
@@ -427,13 +435,17 @@
   }
 
   // ---------- Simple text bindings ----------
-  const bindings = { ...CONFIG, namesDisplay: `${CONFIG.partner1} <span class="not-italic text-gold">&amp;</span> ${CONFIG.partner2}` };
+  const bindings = { ...CONFIG, masthead: CONFIG.masthead.join(' ') };
+  const [m1, m2, m3] = CONFIG.masthead;
+  $('#masthead').innerHTML = `<span class="block">${esc(m1)}</span>` +
+    `<span class="my-1 block font-serif text-[0.4em] font-normal normal-case italic tracking-normal text-gold sm:my-2">${esc(m2)}</span>` +
+    `<span class="block">${esc(m3)}</span>`;
   document.querySelectorAll('[data-bind]').forEach(el => {
     const key = el.dataset.bind;
     if (key === 'namesDisplay') el.innerHTML = `${esc(CONFIG.partner1)} <span class="not-italic text-gold">&amp;</span> ${esc(CONFIG.partner2)}`;
     else if (bindings[key] != null) el.textContent = bindings[key];
   });
-  document.title = `${CONFIG.masthead} — ${CONFIG.partner1} & ${CONFIG.partner2}`;
+  document.title = `${CONFIG.masthead.join(' ')} — ${CONFIG.issueTitle}`;
 
   // ---------- Nav ----------
   const chapters = [
