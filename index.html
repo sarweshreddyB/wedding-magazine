@@ -187,7 +187,6 @@
     <section id="story" class="px-4 py-16 sm:py-24 sm:px-8 md:py-36">
       <div class="mx-auto max-w-7xl">
         <div class="reveal mb-10 sm:mb-16 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6 border-b border-charcoal/10 pb-6">
-          <span class="font-display text-sm italic text-gold">Chapter 01</span>
           <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">Our <span class="font-serif font-light italic">Story</span></h2>
         </div>
 
@@ -228,7 +227,6 @@
       <div class="mx-auto max-w-7xl">
         <div class="reveal mb-10 sm:mb-16 flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-baseline md:justify-between">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
-            <span class="font-display text-sm italic text-gold">Chapter 02</span>
             <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">The Feature <span class="font-serif font-light italic">Films</span></h2>
           </div>
           <div class="max-w-sm">
@@ -247,7 +245,6 @@
     <section id="week" class="px-4 py-16 sm:py-24 sm:px-8 md:py-36">
       <div class="mx-auto max-w-7xl">
         <div class="reveal mb-12 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6 border-b border-charcoal/10 pb-6">
-          <span class="font-display text-sm italic text-gold">Chapter 03</span>
           <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">The Wedding <span class="font-serif font-light italic">Week</span></h2>
         </div>
 
@@ -261,7 +258,6 @@
       <div class="mx-auto max-w-7xl">
         <div class="reveal mb-10 sm:mb-16 flex flex-col gap-4 border-b border-charcoal/10 pb-6 md:flex-row md:items-baseline md:justify-between">
           <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
-            <span class="font-display text-sm italic text-gold">Chapter 04</span>
             <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">Lookbook <span class="font-serif font-light italic">&amp; Gallery</span></h2>
           </div>
           <p id="gallery-hint" class="max-w-sm text-sm leading-relaxed text-charcoal/60">Hover to shift between monochrome and colour. Click any frame to view it full-size.</p>
@@ -601,8 +597,7 @@
         </button>
       </div>
       <div class="${i % 2 ? 'lg:order-1' : ''}">
-        <p class="font-display text-sm italic text-gold">Film ${String(i + 1).padStart(2, '0')}</p>
-        <h3 class="mt-2 font-display text-2xl sm:mt-3 sm:text-4xl">${esc(f.title)}</h3>
+        <h3 class="font-display text-2xl sm:text-4xl">${esc(f.title)}</h3>
         <div class="my-4 h-px w-16 bg-gold sm:my-5"></div>
         <p class="font-serif text-lg leading-relaxed text-white/70">${esc(f.caption)}</p>
       </div>
