@@ -19,7 +19,7 @@ DIDOT    = lambda s: F(SUP + 'Didot.ttc', s, 0)
 DIDOT_I  = lambda s: F(SUP + 'Didot.ttc', s, 1)
 BODONI_I = lambda s: F(SUP + 'Bodoni 72.ttc', s, 1)
 BODONI   = lambda s: F(SUP + 'Bodoni 72.ttc', s, 0)
-SANS     = lambda s: F('/System/Library/Fonts/Avenir Next.ttc', s, 5)   # Medium
+SANS     = lambda s: F('/System/Library/Fonts/Avenir Next.ttc', s, 2)   # Demi Bold (reads better small)
 SANS_L   = lambda s: F('/System/Library/Fonts/Avenir Next.ttc', s, 7)   # Regular
 
 # ---------- helpers ----------
@@ -34,9 +34,10 @@ def text_img(text, font, fill, track=0, shadow=True):
     x = 20
     for c, cw in zip(text, widths):
         d.text((x, 20), c, font=font, fill=fill); x += cw + track
-    if shadow:
-        sh = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        sh.putalpha(layer.getchannel('A').point(lambda v: v * 0.55).filter(ImageFilter.GaussianBlur(10)))
+    if shadow:   # True = dark shadow; 'light' = white halo for dark text on busy light areas
+        sh = Image.new('RGBA', (w, h), (255, 255, 255, 0) if shadow == 'light' else (0, 0, 0, 0))
+        k = 0.9 if shadow == 'light' else 0.55
+        sh.putalpha(layer.getchannel('A').point(lambda v: min(255, v * k)).filter(ImageFilter.GaussianBlur(8)))
         sh.alpha_composite(layer); layer = sh
     return layer
 
@@ -152,15 +153,18 @@ def week():
     return 5.4, render
 
 def save_date():
-    """Dark ink on the white petal-strewn wall at the top of the photo."""
-    INK, DGOLD = (34, 30, 26), (160, 122, 52)
-    els = [Txt('SAVE THE DATE', SANS(32), DGOLD, 190, 0.3, track=14, shadow=False), Rule(235, 110, 0.5, DGOLD),
-           Txt('13', BODONI(230), INK, 370, 0.6, shadow=False),
-           Txt('DECEMBER  2026', DIDOT(58), INK, 520, 0.9, track=12, shadow=False),
-           Txt('Muhurtham  ·  11:48 AM', DIDOT_I(52), DGOLD, 605, 1.3, shadow=False),
-           Txt('NANI GARDENS  ·  WARANGAL', SANS(28), INK, 665, 1.6, track=8, shadow=False)]
-    clear = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    return photo_scene(4.8, 'TCP05477.jpg', els, grad=clear, z0=1.06, z1=1.0, fx=0.5, fy=0.2)
+    """Dark ink on the white petal-strewn wall, with a soft white fade behind the type."""
+    INK, DGOLD = (24, 20, 16), (128, 92, 32)
+    L = 'light'
+    els = [Txt('SAVE THE DATE', SANS(34), DGOLD, 140, 0.3, track=14, shadow=L), Rule(182, 110, 0.5, DGOLD),
+           Txt('13', BODONI(210), INK, 305, 0.6, shadow=L),
+           Txt('DECEMBER  2026', BODONI(66), INK, 440, 0.9, track=10, shadow=L),
+           Txt('Muhurtham  ·  11:48 AM', BODONI_I(58), DGOLD, 518, 1.3, shadow=L),
+           Txt('NANI GARDENS  ·  WARANGAL', SANS(30), INK, 580, 1.6, track=8, shadow=L)]
+    fade = Image.new('L', (1, H))
+    for y in range(H): fade.putpixel((0, y), int(255 * 0.7 * max(0.0, 1 - y / 700) ** 1.3))
+    veil = Image.new('RGBA', (W, H), (255, 255, 255, 255)); veil.putalpha(fade.resize((W, H)))
+    return photo_scene(4.8, 'TCP05477.jpg', els, grad=veil, z0=1.06, z1=1.0, fx=0.5, fy=0.2)
 
 def endcard():
     els = [Txt('A & S', DIDOT_I(170), GOLD, 560, 0.2, shadow=False),
