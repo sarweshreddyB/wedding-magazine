@@ -497,10 +497,12 @@
     ],
     // Friends to call on the day. Cards only appear once a phone number is filled in.
     // phone: with country code, e.g. '+91 98765 43210'
+    // role is optional, e.g. 'Travel & directions'
     contacts: [
-      { name: '', role: 'Travel & directions', phone: '' },
-      { name: '', role: 'Stay & rooms', phone: '' },
-      { name: '', role: 'Wedding day', phone: '' },
+      { name: 'Govardhan', role: '', phone: '+91 91005 60231' },
+      { name: 'Punnam', role: '', phone: '+91 91774 93500' },
+      { name: 'A Prashanth', role: '', phone: '+91 98481 25437' },
+      { name: 'G Prashanth', role: '', phone: '+91 86863 23911' },
     ],
 
     // ---- Chapter 04: Lookbook (bw: true = starts black & white, colour on hover) ----
@@ -810,8 +812,8 @@
       const digits = c.phone.replace(/\D/g, '');
       return `
       <li class="reveal border border-charcoal/10 bg-ivory p-6">
-        <p class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">${esc(c.role || '')}</p>
-        <p class="mt-2 font-display text-2xl">${esc(c.name || '')}</p>
+        ${c.role ? `<p class="mb-2 text-[10px] uppercase tracking-[0.25em] text-charcoal/50">${esc(c.role)}</p>` : ''}
+        <p class="font-display text-2xl">${esc(c.name || '')}</p>
         <p class="mt-1 text-sm text-charcoal/70">${esc(c.phone)}</p>
         <div class="mt-5 flex gap-3 text-[11px] font-semibold uppercase tracking-[0.2em]">
           <a href="tel:+${digits}" class="flex-1 bg-charcoal py-3 text-center text-ivory transition hover:bg-gold hover:text-charcoal">Call</a>
