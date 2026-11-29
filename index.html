@@ -297,7 +297,7 @@
         <p id="countdown-done" class="mt-10 hidden font-serif text-3xl italic text-gold"></p>
 
         <div class="reveal mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a id="rsvp-btn" target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto sm:min-w-[220px] items-center justify-center gap-2 bg-gold px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-charcoal transition hover:bg-white">RSVP</a>
+          <a id="rsvp-btn" target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto sm:min-w-[220px] items-center justify-center gap-2 bg-gold px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-charcoal transition hover:bg-white"><span data-bind="rsvpLabel"></span></a>
           <a id="share-btn" target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto sm:min-w-[220px] items-center justify-center gap-2 border border-white/40 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] transition hover:border-gold hover:text-gold">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>
             Share on WhatsApp
@@ -549,8 +549,9 @@
     // ---- Back Cover ----
     // RSVP via WhatsApp: number with country code, digits only (e.g. 919876543210).
     // Leave empty to open WhatsApp without a pre-selected contact.
-    rsvpWhatsAppNumber: '',
-    rsvpMessage: "Hi! I'd love to RSVP for Anusha & Sarwesh's wedding.",
+    rsvpWhatsAppNumber: '918686838600',
+    rsvpLabel: "I'll Be There",
+    rsvpMessage: "Hi! I'll be there to celebrate Anusha & Sarwesh's wedding on December 13th 🎉\n\nName: \nNumber of guests: ",
     shareMessage: "You're invited! Read The Forever Issue — Anusha & Sarwesh, Dec 13th, Warangal:",
     countdownDoneText: 'Just married.',
     signoff: 'Thank you for being part of our story.',
@@ -598,7 +599,7 @@
     { id: 'travel', label: 'Travel' },
     { id: 'lookbook', label: 'Lookbook' },
     { id: 'engagement', label: 'Engagement' },
-    { id: 'rsvp', label: 'RSVP' },
+    { id: 'rsvp', label: 'Join Us' },
   ];
   $('#nav-links').innerHTML = chapters.map(c => `<li><a class="nav-link" href="#${c.id}">${c.label}</a></li>`).join('');
   $('#mobile-links').innerHTML = chapters.map((c, i) => `<li><a class="flex items-center justify-between py-4" href="#${c.id}"><span class="nav-link">${c.label}</span><span class="font-display text-xs italic normal-case tracking-normal text-gold">${String(i + 1).padStart(2, '0')}</span></a></li>`).join('');
