@@ -233,6 +233,29 @@
       </div>
     </section>
 
+    <!-- ============ TRAVEL & STAY ============ -->
+    <section id="travel" class="bg-[#F2EDE4] px-4 py-16 sm:py-24 sm:px-8 md:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-10 sm:mb-16 flex flex-col gap-4 border-b border-charcoal/10 pb-6 md:flex-row md:items-baseline md:justify-between">
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">Getting <span class="font-serif font-light italic">There</span></h2>
+          <p class="max-w-sm font-serif text-lg italic leading-relaxed text-charcoal/70" data-bind="travelIntro"></p>
+        </div>
+
+        <div id="routes" class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"></div>
+
+        <div class="mt-16 grid gap-12 sm:mt-24 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p class="reveal mb-6 text-[11px] uppercase tracking-[0.35em] text-gold">Where to Stay</p>
+            <ul id="stays" class="divide-y divide-charcoal/10 border-y border-charcoal/10"></ul>
+          </div>
+          <div id="contacts-wrap">
+            <p class="reveal mb-6 text-[11px] uppercase tracking-[0.35em] text-gold">On the Day, Call</p>
+            <ul id="contacts" class="grid gap-4 sm:grid-cols-2"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CHAPTER 04 — LOOKBOOK ============ -->
     <section id="lookbook" class="border-t border-charcoal/10 px-4 py-16 sm:py-24 sm:px-8 md:py-36">
       <div class="mx-auto max-w-7xl">
@@ -459,6 +482,27 @@
       },
     ],
 
+    // ---- Getting There: travel, stay & contacts ----
+    travelIntro: 'Warangal is about three hours from Hyderabad — here is how to reach us.',
+    routes: [
+      { icon: 'car', title: 'By Road', text: 'About 150 km from Hyderabad on the Hyderabad–Warangal highway (NH-163) via Bhongir and Jangaon — roughly 3 to 3½ hours by car.' },
+      { icon: 'train', title: 'By Train', text: 'Frequent trains from Secunderabad to Warangal (WL) or Kazipet Junction (KZJ), about 2 to 3 hours. Autos and cabs are available outside both stations.' },
+      { icon: 'bus', title: 'By Bus', text: 'TGSRTC buses run every few minutes from JBS and MGBS in Hyderabad to Hanamkonda and Warangal bus stations.' },
+      { icon: 'plane', title: 'By Air', text: 'The nearest airport is Hyderabad (RGIA). From there, continue by car, or take the airport bus to Secunderabad for a train.' },
+    ],
+    stays: [
+      { name: 'Hotels near Nani Gardens', note: 'Closest to the wedding ceremony on December 13th', mapUrl: 'https://www.google.com/maps/search/hotels+near+Nani+Gardens+Warangal' },
+      { name: 'Mango Farm Stay Resort', note: 'Haldi & Sangeet venue on December 11th — ask the resort about rooms', mapUrl: 'https://maps.app.goo.gl/UEzqyV2wbSUGwGtv5' },
+      { name: 'Hotels in Hanamkonda', note: 'The widest choice of hotels in the city', mapUrl: 'https://www.google.com/maps/search/hotels+in+Hanamkonda' },
+    ],
+    // Friends to call on the day. Cards only appear once a phone number is filled in.
+    // phone: with country code, e.g. '+91 98765 43210'
+    contacts: [
+      { name: '', role: 'Travel & directions', phone: '' },
+      { name: '', role: 'Stay & rooms', phone: '' },
+      { name: '', role: 'Wedding day', phone: '' },
+    ],
+
     // ---- Chapter 04: Lookbook (bw: true = starts black & white, colour on hover) ----
     gallery: [
       { src: 'images/TCP04236.jpg', caption: 'Getting ready', bw: false },          // TCP04236
@@ -549,6 +593,7 @@
     { id: 'story', label: "Our Story" },
     { id: 'films', label: 'Films' },
     { id: 'week', label: 'Wedding Week' },
+    { id: 'travel', label: 'Travel' },
     { id: 'lookbook', label: 'Lookbook' },
     { id: 'engagement', label: 'Engagement' },
     { id: 'rsvp', label: 'RSVP' },
@@ -731,6 +776,51 @@
   renderEvents('All');
 
   // ---------- Chapter 04 ----------
+  // ---------- Getting There ----------
+  const routeIcons = {
+    car: '<path d="M5 17h14M6.5 17v2M17.5 17v2M4 13l1.6-4.6A2 2 0 0 1 7.5 7h9a2 2 0 0 1 1.9 1.4L20 13v4H4v-4zm0 0h16"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',
+    train: '<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-1.5 1.5M15 20l1.5 1.5M8 16l-1 4h10l-1-4"/><circle cx="9" cy="13" r=".8"/><circle cx="15" cy="13" r=".8"/>',
+    bus: '<rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v2M16 18v2"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',
+    plane: '<path d="M10.5 13.5 3 11l1.5-1.5 7.5 1 4-4a2.1 2.1 0 0 1 3 3l-4 4 1 7.5L15.5 22l-2.5-7.5-3 3V21l-1.5 1-1-3.5L4 17.5l1-1.5h3l3-3z"/>',
+  };
+  $('#routes').innerHTML = CONFIG.routes.map((r, i) => `
+    <article class="reveal reveal-delay-${Math.min(i, 3)} border border-charcoal/10 bg-ivory p-6 sm:p-8">
+      <svg class="h-7 w-7 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${routeIcons[r.icon] || ''}</svg>
+      <h3 class="mt-5 font-display text-2xl">${esc(r.title)}</h3>
+      <p class="mt-3 text-sm leading-relaxed text-charcoal/70">${esc(r.text)}</p>
+    </article>`).join('');
+
+  $('#stays').innerHTML = CONFIG.stays.map(s => `
+    <li class="reveal">
+      <a href="${esc(s.mapUrl)}" target="_blank" rel="noopener" class="group flex items-center justify-between gap-6 py-5">
+        <span>
+          <span class="block font-display text-xl transition group-hover:text-gold sm:text-2xl">${esc(s.name)}</span>
+          <span class="mt-1 block font-serif text-lg italic leading-snug text-charcoal/60">${esc(s.note)}</span>
+        </span>
+        <span class="shrink-0 text-[11px] font-semibold uppercase tracking-[0.25em] text-charcoal/60 transition group-hover:text-gold">Map →</span>
+      </a>
+    </li>`).join('');
+
+  const contacts = (CONFIG.contacts || []).filter(c => c.phone && c.phone.trim());
+  if (!contacts.length) {
+    $('#contacts-wrap').remove();
+    $('#stays').parentElement.classList.add('lg:col-span-2');
+  } else {
+    $('#contacts').innerHTML = contacts.map(c => {
+      const digits = c.phone.replace(/\D/g, '');
+      return `
+      <li class="reveal border border-charcoal/10 bg-ivory p-6">
+        <p class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">${esc(c.role || '')}</p>
+        <p class="mt-2 font-display text-2xl">${esc(c.name || '')}</p>
+        <p class="mt-1 text-sm text-charcoal/70">${esc(c.phone)}</p>
+        <div class="mt-5 flex gap-3 text-[11px] font-semibold uppercase tracking-[0.2em]">
+          <a href="tel:+${digits}" class="flex-1 bg-charcoal py-3 text-center text-ivory transition hover:bg-gold hover:text-charcoal">Call</a>
+          <a href="https://wa.me/${digits}" target="_blank" rel="noopener" class="flex-1 border border-charcoal/30 py-3 text-center transition hover:border-gold hover:text-gold">WhatsApp</a>
+        </div>
+      </li>`;
+    }).join('');
+  }
+
   // Photo grids (Lookbook + Engagement) share one renderer and one lightbox
   const galleries = { lookbook: CONFIG.gallery || [], engagement: CONFIG.engagementGallery || [] };
   function renderGallery(el, key) {
