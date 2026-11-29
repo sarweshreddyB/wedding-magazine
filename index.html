@@ -130,7 +130,7 @@
   <header id="nav" class="fixed inset-x-0 top-0 z-40 border-b border-transparent text-white transition-all duration-500">
     <nav class="mx-auto flex max-w-7xl items-center justify-between py-2 md:py-4">
       <a href="#cover" class="py-2 font-display text-lg font-semibold tracking-wide" data-bind="monogram"></a>
-      <ul id="nav-links" class="hidden items-center gap-8 text-[11px] font-medium uppercase tracking-[0.25em] md:flex"></ul>
+      <ul id="nav-links" class="hidden items-center gap-5 text-[11px] lg:gap-8 font-medium uppercase tracking-[0.25em] md:flex"></ul>
       <button id="menu-btn" class="-mr-2 flex h-11 w-11 items-center justify-center md:hidden" aria-label="Open menu" aria-expanded="false">
         <svg id="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg>
         <svg id="icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -263,6 +263,17 @@
           <p id="gallery-hint" class="max-w-sm text-sm leading-relaxed text-charcoal/60">Hover to shift between monochrome and colour. Click any frame to view it full-size.</p>
         </div>
         <div id="gallery" class="masonry"></div>
+      </div>
+    </section>
+
+    <!-- ============ THE ENGAGEMENT ALBUM ============ -->
+    <section id="engagement" class="border-t border-charcoal/10 px-4 py-16 sm:py-24 sm:px-8 md:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-10 sm:mb-16 flex flex-col gap-4 border-b border-charcoal/10 pb-6 md:flex-row md:items-baseline md:justify-between">
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl" id="engagement-title"></h2>
+          <p class="max-w-sm font-serif text-lg italic leading-relaxed text-charcoal/70" data-bind="engagementIntro"></p>
+        </div>
+        <div id="engagement-gallery" class="masonry"></div>
       </div>
     </section>
 
@@ -463,6 +474,30 @@
       { src: '1Ikgffi8YdfgQ7j2PsCynmX0E8IVrcoBi', caption: 'Walk with me', bw: false },           // TCP05672
     ],
 
+    // ---- The Engagement album (1 May 2026) — same format as the gallery above ----
+    engagementTitle: 'The Engagement',
+    engagementIntro: '1st May 2026 — garlands, rings and the blessings of both our families.',
+    engagementGallery: [
+      { src: '1c5VeUILh35O55_Hm6MZi0WKQlIEd75hM', caption: 'The bride, getting ready', bw: false },   // TCP04262
+      { src: '1a-H2UiFED7SK7QOcEX2uOgWvgXk9AIww', caption: 'Radiant', bw: false },                    // TCP04954
+      { src: '10nMN3ADBCICu0QyAWDmxHdFjWT8a9F_B', caption: 'Stolen smiles', bw: true },               // TCP04651
+      { src: '1Uk6RPzJdVLz7yUSjlY6zCNd7xGWq8t_z', caption: 'Beneath Sita & Rama', bw: false },        // TCP04564
+      { src: '1tWCNEUQWKvwX1oed8v0pvMHpI7spzTP9', caption: 'Shared laughter', bw: false },            // TCP04967
+      { src: '1sj7O-8dsSoH-HoiGPnxiBudwmDR8YcEs', caption: 'Blessings from family', bw: false },      // TCP05156
+      { src: '1PSMOcKH3Ru6ER_e5CkQMB2oxjK8O6Osv', caption: 'Jasmine & rose garlands', bw: false },    // TCP05204
+      { src: '1r9lKOMKALFSoXQwMsAqG452MDH9rt81K', caption: 'Exchanging garlands', bw: false },        // TCP05244
+      { src: '17o8HtP9lxj6eHK5hBuSth7cibphqtILg', caption: 'Seeking blessings', bw: false },          // TCP05269
+      { src: '1lvYqA1j_rBIdrX8wBNGJOA8DJ40Ue-wH', caption: 'The ring exchange', bw: true },           // TCP05458
+      { src: '1FPycvmlcqt4tBTEVreDW0V3IQDX3FAVu', caption: 'Forehead to forehead', bw: true },        // TCP05507
+      { src: '1fDSKE0UUWkG6akWX15TAu40v2VP2Cez3', caption: 'A shower of petals', bw: false },         // TCP05477
+      { src: '1ZKDOxsfQvF_JamhKI4Zo7RDFT1aZ0lp5', caption: 'Show us the rings!', bw: false },         // TCP05524
+      { src: '1AiSHtpon8GZ5ldMMCmuU3qQQJ-Jrncas', caption: 'Forever, on her finger', bw: false },     // TCP05551
+      { src: '1WCL9C1Rzcyy6BiKNdKJR3CDsENH1Br5X', caption: 'Officially us', bw: false },              // TCP05437
+      { src: '1SajkQlydfCHqklByw3sYeYdkwkDWe0W8', caption: 'Little ones, big day', bw: false },       // TCP05333
+      { src: '18KVpmOnwUIrXQ_jMosow_y90oJL-SP3s', caption: 'Two families, one celebration', bw: false }, // TCP05610
+      { src: '1k5gT6oL081fvgJ2yUpapORlym5iWkyhU', caption: 'Walking into forever', bw: true },        // TCP05631
+    ],
+
     // ---- Back Cover ----
     // RSVP via WhatsApp: number with country code, digits only (e.g. 919876543210).
     // Leave empty to open WhatsApp without a pre-selected contact.
@@ -510,6 +545,7 @@
     { id: 'films', label: 'Films' },
     { id: 'week', label: 'Wedding Week' },
     { id: 'lookbook', label: 'Lookbook' },
+    { id: 'engagement', label: 'Engagement' },
     { id: 'rsvp', label: 'RSVP' },
   ];
   $('#nav-links').innerHTML = chapters.map(c => `<li><a class="nav-link" href="#${c.id}">${c.label}</a></li>`).join('');
@@ -690,26 +726,38 @@
   renderEvents('All');
 
   // ---------- Chapter 04 ----------
-  $('#gallery').innerHTML = CONFIG.gallery.map((g, i) => `
-    <figure class="masonry-item reveal ${g.bw ? 'bw' : 'clr'} group relative cursor-zoom-in overflow-hidden bg-[#EDE6DA]" data-index="${i}" tabindex="0" role="button" aria-label="Open photo: ${esc(g.caption)}">
+  // Photo grids (Lookbook + Engagement) share one renderer and one lightbox
+  const galleries = { lookbook: CONFIG.gallery || [], engagement: CONFIG.engagementGallery || [] };
+  function renderGallery(el, key) {
+    el.innerHTML = galleries[key].map((g, i) => `
+    <figure class="masonry-item reveal ${g.bw ? 'bw' : 'clr'} group relative cursor-zoom-in overflow-hidden bg-[#EDE6DA]" data-gallery="${key}" data-index="${i}" tabindex="0" role="button" aria-label="Open photo: ${esc(g.caption)}">
       <img src="${esc(photo(g.src, 900))}" alt="${esc(g.caption)}" loading="lazy" referrerpolicy="no-referrer" class="block w-full min-h-[140px] sm:min-h-[200px]" onerror="${imgFallback}">
       <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/60 to-transparent p-3 font-serif text-sm italic sm:p-5 sm:text-lg text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">${esc(g.caption)}</figcaption>
     </figure>`).join('');
+  }
+  renderGallery($('#gallery'), 'lookbook');
+  if (galleries.engagement.length) {
+    const [t1, ...rest] = (CONFIG.engagementTitle || 'The Engagement').split(' ');
+    $('#engagement-title').innerHTML = rest.length ? `${esc(t1)} <span class="font-serif font-light italic">${esc(rest.join(' '))}</span>` : esc(t1);
+    renderGallery($('#engagement-gallery'), 'engagement');
+  } else {
+    $('#engagement').remove();
+  }
 
   // Lightbox
   const lb = $('#lightbox'), lbImg = $('#lb-img');
-  let lbIndex = 0, lastFocus = null;
+  let lbIndex = 0, lbList = galleries.lookbook, lastFocus = null;
   function showLb(i) {
-    lbIndex = (i + CONFIG.gallery.length) % CONFIG.gallery.length;
-    const g = CONFIG.gallery[lbIndex];
+    lbIndex = (i + lbList.length) % lbList.length;
+    const g = lbList[lbIndex];
     lbImg.src = photo(g.src, 2000); lbImg.alt = g.caption;
     $('#lb-caption').textContent = g.caption;
-    $('#lb-count').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(CONFIG.gallery.length).padStart(2, '0')}`;
+    $('#lb-count').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}`;
   }
-  function openLb(i) { lastFocus = document.activeElement; showLb(i); lb.classList.remove('hidden-lb'); document.body.style.overflow = 'hidden'; $('#lb-close').focus(); }
+  function openLb(key, i) { lbList = galleries[key]; lastFocus = document.activeElement; showLb(i); lb.classList.remove('hidden-lb'); document.body.style.overflow = 'hidden'; $('#lb-close').focus(); }
   function closeLb() { lb.classList.add('hidden-lb'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
-  $('#gallery').addEventListener('click', e => { const f = e.target.closest('[data-index]'); if (f) openLb(+f.dataset.index); });
-  $('#gallery').addEventListener('keydown', e => { const f = e.target.closest('[data-index]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(+f.dataset.index); } });
+  document.addEventListener('click', e => { const f = e.target.closest('[data-gallery]'); if (f) openLb(f.dataset.gallery, +f.dataset.index); });
+  document.addEventListener('keydown', e => { const f = e.target.closest && e.target.closest('[data-gallery]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(f.dataset.gallery, +f.dataset.index); } });
   $('#lb-close').onclick = closeLb;
   $('#lb-prev').onclick = () => showLb(lbIndex - 1);
   $('#lb-next').onclick = () => showLb(lbIndex + 1);
