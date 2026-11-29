@@ -13,6 +13,15 @@
   <meta property="og:image" content="https://lh3.googleusercontent.com/d/1JOVslnTs3tsu45Lhh_CVOnpeeQgp-_uK=w1200" />
   <meta property="og:url" content="https://sarweshreddyb.github.io/wedding-magazine/" />
 
+  <!-- Hide the page until content is filled in (failsafe reveal after 3s) -->
+  <script>
+    document.documentElement.classList.add('js-loading');
+    setTimeout(function () { document.documentElement.classList.remove('js-loading'); }, 3000);
+  </script>
+  <!-- Start downloading the cover photo immediately -->
+  <link rel="preload" as="image" href="https://lh3.googleusercontent.com/d/1JOVslnTs3tsu45Lhh_CVOnpeeQgp-_uK=w2400" media="(min-width: 768px)" />
+  <link rel="preload" as="image" href="https://lh3.googleusercontent.com/d/1GrwouRxeqYOZ4iVc2GjMz6yYA75tTIQX=w1200" media="(max-width: 767px)" />
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,6 +54,10 @@
     html { scroll-behavior: smooth; }
     body { background: #FAF8F5; color: #1A1A1A; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
     ::selection { background: #C5A059; color: #fff; }
+
+    /* First paint: fade in once content is mounted */
+    main, #nav { transition: opacity .7s ease; }
+    .js-loading main, .js-loading #nav { opacity: 0; }
 
     /* Mobile foundations */
     main > section { scroll-margin-top: 56px; }
@@ -218,7 +231,13 @@
             <span class="font-display text-sm italic text-gold">Chapter 02</span>
             <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">The Feature <span class="font-serif font-light italic">Films</span></h2>
           </div>
-          <p class="max-w-sm text-sm leading-relaxed text-white/60">Now screening. Press play, dim the lights, and step behind the scenes.</p>
+          <div class="max-w-sm">
+            <p class="text-sm leading-relaxed text-white/60">Now screening. Press play, dim the lights, and step behind the scenes.</p>
+            <span class="mt-4 inline-flex items-center gap-2 border border-white/20 px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] text-white/70">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              Best experienced with sound on
+            </span>
+          </div>
         </div>
         <div id="films-grid" class="grid gap-12 sm:gap-16"></div>
       </div>
@@ -245,7 +264,7 @@
             <span class="font-display text-sm italic text-gold">Chapter 04</span>
             <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">Lookbook <span class="font-serif font-light italic">&amp; Gallery</span></h2>
           </div>
-          <p class="max-w-sm text-sm leading-relaxed text-charcoal/60">Hover to shift between monochrome and colour. Tap any frame to view it full-size.</p>
+          <p id="gallery-hint" class="max-w-sm text-sm leading-relaxed text-charcoal/60">Hover to shift between monochrome and colour. Click any frame to view it full-size.</p>
         </div>
         <div id="gallery" class="masonry"></div>
       </div>
@@ -400,6 +419,7 @@
         day: 'Dec 11',
         date: 'Friday, December 11th',
         time: '11:00 AM',
+        start: '2026-12-11T11:00:00+05:30', end: '2026-12-11T14:00:00+05:30',   // for "Add to Calendar"
         venue: 'Mango Farm Stay Resort',
         dressCode: 'Yellow & Florals',
         description: 'A sun-drenched morning of turmeric, marigolds and laughter.',
@@ -410,6 +430,7 @@
         day: 'Dec 11',
         date: 'Friday, December 11th',
         time: '7:00 PM',
+        start: '2026-12-11T19:00:00+05:30', end: '2026-12-11T23:00:00+05:30',
         venue: 'Mango Farm Stay Resort',
         dressCode: 'Glam Indo-Western',
         description: 'An evening of music, choreography and dancing into the night.',
@@ -420,6 +441,7 @@
         day: 'Dec 13',
         date: 'Sunday, December 13th',
         time: '11:48 AM',
+        start: '2026-12-13T11:48:00+05:30', end: '2026-12-13T15:00:00+05:30',
         venue: 'Nani Gardens, Warangal',
         dressCode: 'Traditional Silks',
         description: 'The muhurtham — sacred vows before family, friends and fire.',
@@ -626,12 +648,42 @@
           <div class="flex justify-between gap-4"><dt class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">Time</dt><dd class="text-right font-medium">${esc(e.time)}</dd></div>
           <div class="flex justify-between gap-4"><dt class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">Venue</dt><dd class="text-right">${esc(e.venue)}</dd></div>
         </dl>
-        <a href="${esc(e.mapUrl)}" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 py-2 pt-6 text-[11px] sm:pt-8 font-semibold uppercase tracking-[0.3em] text-charcoal transition group-hover:text-gold">
-          View Map <span class="transition group-hover:translate-x-1">→</span>
-        </a>
+        <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-1 pt-6 text-[11px] font-semibold uppercase tracking-[0.25em] sm:pt-8">
+          <a href="${esc(e.mapUrl)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 py-2 text-charcoal transition hover:text-gold">View Map <span aria-hidden="true">→</span></a>
+          ${e.start ? `<button type="button" class="add-cal inline-flex items-center gap-2 py-2 uppercase tracking-[0.25em] text-charcoal/60 transition hover:text-gold" data-event="${CONFIG.events.indexOf(e)}">Add to Calendar <span aria-hidden="true">+</span></button>` : ''}
+        </div>
       </article>`;
     }).join('');
   }
+  // Add to Calendar: Google Calendar on Android, a standard .ics file everywhere else (iPhone, Mac, Outlook)
+  const calStamp = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  function addToCalendar(ev) {
+    const title = `${ev.name} — ${CONFIG.partner1} & ${CONFIG.partner2}`;
+    const details = `${ev.description || ''}\nDress code: ${ev.dressCode}\nMap: ${ev.mapUrl}\n\n${location.href.split('#')[0]}`;
+    const start = calStamp(ev.start);
+    const end = calStamp(ev.end || new Date(ev.start).getTime() + 3 * 36e5);
+    if (/android/i.test(navigator.userAgent)) {
+      window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(ev.venue)}`, '_blank', 'noopener');
+      return;
+    }
+    const icsText = s => String(s).replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The Wedding Issue//EN', 'BEGIN:VEVENT',
+      `UID:${start}-${ev.name.replace(/\W/g, '')}@wedding-magazine`, `DTSTAMP:${calStamp(Date.now())}`,
+      `DTSTART:${start}`, `DTEND:${end}`, `SUMMARY:${icsText(title)}`,
+      `LOCATION:${icsText(ev.venue)}`, `DESCRIPTION:${icsText(details)}`, `URL:${ev.mapUrl}`,
+      'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+    a.download = `${ev.name.toLowerCase().replace(/\s+/g, '-')}.ics`;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $('#events-grid').addEventListener('click', e => {
+    const btn = e.target.closest('.add-cal');
+    if (btn) addToCalendar(CONFIG.events[+btn.dataset.event]);
+  });
+
   tabs.addEventListener('click', e => {
     const btn = e.target.closest('.tab-btn'); if (!btn) return;
     tabs.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn));
@@ -716,6 +768,14 @@
     catch { e.target.textContent = 'Copy failed'; }
     setTimeout(() => (e.target.textContent = 'Copy link'), 2000);
   });
+
+  // Gallery hint matches the device
+  if (window.matchMedia('(hover: none)').matches) {
+    $('#gallery-hint').textContent = 'Watch the photos develop into colour as you scroll. Tap any frame to view it full-size.';
+  }
+
+  // Content is mounted — fade the page in
+  requestAnimationFrame(() => document.documentElement.classList.remove('js-loading'));
 
   // ---------- Scroll reveal ----------
   const revealObserver = new IntersectionObserver(entries => {
