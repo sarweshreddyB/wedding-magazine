@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>The Wedding Issue</title>
+  <meta name="description" content="A digital wedding magazine." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            charcoal: '#1A1A1A',
+            gold: '#C5A059',
+            cinema: '#141414',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: { widest2: '0.35em' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #FAF8F5; color: #1A1A1A; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+    ::selection { background: #C5A059; color: #fff; }
+
+    /* Mobile foundations */
+    main > section { scroll-margin-top: 56px; }
+    #nav { padding-top: env(safe-area-inset-top); }
+    #nav nav, #mobile-menu ul { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+    @media (min-width: 640px) { #nav nav { padding-left: max(2rem, env(safe-area-inset-left)); padding-right: max(2rem, env(safe-area-inset-right)); } }
+    #rsvp footer { padding-bottom: env(safe-area-inset-bottom); }
+    .no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+    a, button { touch-action: manipulation; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .12s; } .reveal-delay-2 { transition-delay: .24s; } .reveal-delay-3 { transition-delay: .36s; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .cover-img { animation: none !important; }
+    }
+
+    /* Cover slow zoom */
+    @keyframes slowZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+    .cover-img { animation: slowZoom 14s ease-out forwards; }
+
+    /* Nav */
+    #nav.scrolled { background: rgba(250,248,245,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: rgba(26,26,26,.08); color: #1A1A1A; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: #C5A059; transform: scaleX(0); transition: transform .4s ease; }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    .nav-link.active { color: #C5A059; }
+
+    /* Drop cap */
+    .dropcap::first-letter { font-family: 'Playfair Display', serif; float: left; font-size: 3.8rem; line-height: .85; padding: .3rem .5rem 0 0; color: #C5A059; font-weight: 700; }
+    @media (min-width: 640px) { .dropcap::first-letter { font-size: 4.6rem; padding: .35rem .6rem 0 0; } }
+
+    /* Gallery masonry — 2 columns even on phones */
+    .masonry { column-gap: .625rem; columns: 2; }
+    .masonry-item { break-inside: avoid; margin-bottom: .625rem; }
+    @media (min-width: 640px) { .masonry { column-gap: 1.25rem; } .masonry-item { margin-bottom: 1.25rem; } }
+    @media (min-width: 1024px) { .masonry { columns: 3; } }
+    /* Touch screens have no hover: B&W photos "develop" into colour as they scroll in, captions always shown */
+    @media (hover: none) {
+      .bw.is-visible img { filter: grayscale(0%); transition-delay: .6s; transition-duration: 1.6s; }
+      .clr:hover img { filter: none; }
+      .masonry-item:hover img { transform: none; }
+      .masonry-item figcaption { opacity: 1 !important; transform: none !important; }
+    }
+    .bw img { filter: grayscale(100%); } .bw:hover img { filter: grayscale(0%); }
+    .clr:hover img { filter: grayscale(100%); }
+    .masonry-item img { transition: filter .7s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .masonry-item:hover img { transform: scale(1.04); }
+
+    /* Image fallback when a URL fails */
+    .img-fallback { background: linear-gradient(135deg, #EDE6DA, #D9CBB1); }
+
+    /* Tabs */
+    .tab-btn[aria-selected="true"] { color: #1A1A1A; border-color: #1A1A1A; }
+
+    /* Lightbox */
+    #lightbox { transition: opacity .35s ease; }
+    #lightbox.hidden-lb { opacity: 0; pointer-events: none; }
+
+    .countdown-num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+
+<body class="font-sans">
+
+  <!-- ============ NAV ============ -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-40 border-b border-transparent text-white transition-all duration-500">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between py-2 md:py-4">
+      <a href="#cover" class="py-2 font-display text-lg font-semibold tracking-wide" data-bind="monogram"></a>
+      <ul id="nav-links" class="hidden items-center gap-8 text-[11px] font-medium uppercase tracking-[0.25em] md:flex"></ul>
+      <button id="menu-btn" class="-mr-2 flex h-11 w-11 items-center justify-center md:hidden" aria-label="Open menu" aria-expanded="false">
+        <svg id="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg>
+        <svg id="icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="hidden border-t border-black/10 bg-ivory text-charcoal md:hidden">
+      <ul id="mobile-links" class="flex flex-col divide-y divide-charcoal/10 pb-4 text-xs uppercase tracking-[0.25em]"></ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ THE COVER ============ -->
+    <section id="cover" class="relative flex min-h-[100svh] flex-col overflow-hidden bg-charcoal text-white">
+      <picture>
+        <source id="cover-src-mobile" media="(max-width: 767px)" />
+        <img id="cover-img" class="cover-img absolute inset-0 h-full w-full object-cover" alt="" referrerpolicy="no-referrer" fetchpriority="high" />
+      </picture>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/70"></div>
+
+      <div class="relative z-10 flex flex-1 flex-col px-4 pt-20 sm:px-8 md:pt-28">
+        <div class="mx-auto w-full max-w-7xl">
+          <div class="flex items-center justify-between border-b border-white/30 pb-3 text-[10px] uppercase tracking-[0.3em] sm:text-[11px]">
+            <span data-bind="issueVolume"></span>
+            <span class="hidden sm:inline" data-bind="issueMonth"></span>
+            <span data-bind="issuePrice"></span>
+          </div>
+          <h1 class="reveal mt-4 break-words text-center font-display font-black uppercase leading-[0.85] tracking-tight text-[16vw] md:text-[11vw] xl:text-[10rem]" data-bind="masthead"></h1>
+        </div>
+
+        <div class="mx-auto mt-auto grid w-full max-w-7xl gap-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-10 md:grid-cols-12 md:items-end md:gap-10 md:pb-16">
+          <ul id="cover-teasers" class="order-3 space-y-4 border-t border-white/20 pt-6 md:order-none md:col-span-4 md:space-y-5 md:border-0 md:pt-0"></ul>
+          <div class="order-1 text-center md:order-none md:col-span-4">
+            <p class="reveal font-sans text-[10px] uppercase tracking-[0.4em] text-gold">Exclusive</p>
+            <h2 class="reveal reveal-delay-1 mt-3 font-serif text-[2.75rem] font-light italic leading-[0.95] sm:text-6xl" data-bind="namesDisplay"></h2>
+          </div>
+          <div class="reveal reveal-delay-2 order-2 text-center md:order-none md:col-span-4 md:text-right">
+            <p class="font-display text-2xl" data-bind="dateDisplay"></p>
+            <p class="mt-1 text-[11px] uppercase tracking-[0.35em] text-white/80" data-bind="location"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 01 — EDITOR'S NOTE ============ -->
+    <section id="story" class="px-4 py-16 sm:py-24 sm:px-8 md:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-10 sm:mb-16 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6 border-b border-charcoal/10 pb-6">
+          <span class="font-display text-sm italic text-gold">Chapter 01</span>
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">Editor's Note <span class="font-serif font-light italic">&amp; Our Story</span></h2>
+        </div>
+
+        <div class="grid gap-14 sm:gap-16 lg:grid-cols-2 lg:gap-24">
+          <!-- Collage -->
+          <div id="collage" class="reveal relative mx-auto aspect-[4/5] w-full max-w-[22rem] sm:max-w-lg"></div>
+
+          <!-- Narrative -->
+          <div class="flex flex-col justify-center">
+            <p class="reveal text-[11px] uppercase tracking-[0.35em] text-gold" data-bind="storyKicker"></p>
+            <h3 class="reveal mt-4 font-display text-3xl leading-tight sm:text-4xl" data-bind="storyHeadline"></h3>
+            <div id="story-body" class="reveal mt-6 space-y-5 font-serif text-[1.2rem] leading-relaxed text-charcoal/85 sm:mt-8 sm:text-xl"></div>
+
+            <figure class="reveal my-10 border-y border-gold/50 py-8 text-center sm:my-12 sm:py-10">
+              <span class="block font-display text-6xl leading-none text-gold">&ldquo;</span>
+              <blockquote class="mx-auto -mt-4 max-w-md font-serif text-3xl font-light italic leading-snug sm:text-4xl" data-bind="pullQuote"></blockquote>
+              <figcaption class="mt-5 text-[11px] uppercase tracking-[0.35em] text-charcoal/60" data-bind="pullQuoteBy"></figcaption>
+            </figure>
+
+            <p class="reveal font-serif text-2xl italic" data-bind="storySignoff"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 02 — FEATURE FILMS ============ -->
+    <section id="films" class="bg-cinema px-4 py-16 sm:py-24 text-white sm:px-8 md:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-10 sm:mb-16 flex flex-col gap-4 border-b border-white/10 pb-6 md:flex-row md:items-baseline md:justify-between">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+            <span class="font-display text-sm italic text-gold">Chapter 02</span>
+            <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">The Feature <span class="font-serif font-light italic">Films</span></h2>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-white/60">Now screening. Press play, dim the lights, and step behind the scenes.</p>
+        </div>
+        <div id="films-grid" class="grid gap-12 sm:gap-16"></div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 03 — THE WEDDING WEEK ============ -->
+    <section id="week" class="px-4 py-16 sm:py-24 sm:px-8 md:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-12 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6 border-b border-charcoal/10 pb-6">
+          <span class="font-display text-sm italic text-gold">Chapter 03</span>
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">The Wedding <span class="font-serif font-light italic">Week</span></h2>
+        </div>
+
+        <div id="tabs" role="tablist" aria-label="Filter events by day" class="no-scrollbar reveal -mx-4 mb-8 flex gap-6 overflow-x-auto whitespace-nowrap px-4 text-[11px] font-medium uppercase tracking-[0.25em] sm:mx-0 sm:mb-12 sm:flex-wrap sm:gap-x-8 sm:px-0 sm:tracking-[0.3em]"></div>
+        <div id="events-grid" class="grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 04 — LOOKBOOK ============ -->
+    <section id="lookbook" class="border-t border-charcoal/10 px-4 py-16 sm:py-24 sm:px-8 md:py-36">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-10 sm:mb-16 flex flex-col gap-4 border-b border-charcoal/10 pb-6 md:flex-row md:items-baseline md:justify-between">
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+            <span class="font-display text-sm italic text-gold">Chapter 04</span>
+            <h2 class="font-display text-4xl sm:text-5xl md:text-6xl">Lookbook <span class="font-serif font-light italic">&amp; Gallery</span></h2>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-charcoal/60">Hover to shift between monochrome and colour. Tap any frame to view it full-size.</p>
+        </div>
+        <div id="gallery" class="masonry"></div>
+      </div>
+    </section>
+
+    <!-- ============ BACK COVER ============ -->
+    <section id="rsvp" class="bg-charcoal px-4 py-16 sm:py-24 text-white sm:px-8 md:py-36">
+      <div class="mx-auto max-w-5xl text-center">
+        <p class="reveal text-[11px] uppercase tracking-[0.4em] text-gold">The Back Cover</p>
+        <h2 class="reveal mt-6 font-display text-4xl sm:text-6xl">Counting down <span class="font-serif font-light italic">to forever</span></h2>
+
+        <div id="countdown" class="reveal mt-10 grid grid-cols-4 divide-x divide-white/15 border-y border-white/15 py-6 sm:mt-14 sm:py-8"></div>
+        <p id="countdown-done" class="mt-10 hidden font-serif text-3xl italic text-gold"></p>
+
+        <div class="reveal mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a id="rsvp-btn" target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto sm:min-w-[220px] items-center justify-center gap-2 bg-gold px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] text-charcoal transition hover:bg-white">RSVP</a>
+          <a id="share-btn" target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto sm:min-w-[220px] items-center justify-center gap-2 border border-white/40 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.3em] transition hover:border-gold hover:text-gold">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.8.6-.1 1.8-.7 2-1.4s.3-1.3.2-1.4-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>
+            Share on WhatsApp
+          </a>
+          <button id="copy-btn" class="py-3 text-[11px] uppercase tracking-[0.3em] text-white/60 underline-offset-4 transition hover:text-gold hover:underline">Copy link</button>
+        </div>
+      </div>
+
+      <footer class="mx-auto mt-20 max-w-7xl sm:mt-28 border-t border-white/10 pt-10 text-center">
+        <p class="font-display text-5xl sm:text-7xl" data-bind="monogram"></p>
+        <p class="mt-6 font-serif text-xl italic text-white/70" data-bind="signoff"></p>
+        <p class="mt-10 text-[10px] uppercase tracking-[0.35em] text-white/40"><span data-bind="masthead"></span> · <span data-bind="issueMonth"></span> · <span data-bind="location"></span></p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div id="lightbox" class="hidden-lb fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lb-close" class="absolute right-4 top-4 p-2 text-white/80 hover:text-gold sm:right-8 sm:top-6" aria-label="Close">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button id="lb-prev" class="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 p-3 text-white/70 hover:text-gold sm:bottom-auto sm:left-6 sm:top-1/2 sm:-translate-y-1/2" aria-label="Previous photo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure class="flex max-h-full max-w-5xl flex-col items-center">
+      <img id="lb-img" referrerpolicy="no-referrer" class="max-h-[68svh] w-auto object-contain sm:max-h-[80vh]" alt="" />
+      <figcaption class="mt-4 flex w-full items-center justify-between gap-6 px-1 text-white/70">
+        <span id="lb-caption" class="font-serif text-lg italic"></span>
+        <span id="lb-count" class="text-[10px] uppercase tracking-[0.3em]"></span>
+      </figcaption>
+    </figure>
+    <button id="lb-next" class="absolute bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 p-3 text-white/70 hover:text-gold sm:bottom-auto sm:right-6 sm:top-1/2 sm:-translate-y-1/2" aria-label="Next photo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <script>
+  /* =====================================================================
+     ✏️  EDIT EVERYTHING HERE — this is the only part you need to change.
+     ===================================================================== */
+  const CONFIG = {
+    // ---- Masthead & couple ----
+    masthead: 'The Wedding Issue',
+    issueVolume: 'Vol. 01 — No. 01',
+    issueMonth: 'December 2026',
+    issuePrice: 'Priceless',
+    partner1: 'Anusha',
+    partner2: 'Sarwesh Reddy',
+    monogram: 'A & S',
+    dateDisplay: 'December 13th, 2026',
+    location: 'Warangal, Telangana',
+
+    // Countdown target (ISO format, with India time zone offset)
+    weddingDateTime: '2026-12-13T11:48:00+05:30',
+
+    // ---- PHOTOS ----
+    // Any image field accepts: a Google Drive file ID, a Drive share link
+    // (https://drive.google.com/file/d/<ID>/view), or any normal image URL.
+    // Drive files must be shared as "Anyone with the link".
+
+    // ---- Cover ----
+    coverImage: '1JOVslnTs3tsu45Lhh_CVOnpeeQgp-_uK',        // TCP05698 — wide shot for desktop
+    coverImageMobile: '1GrwouRxeqYOZ4iVc2GjMz6yYA75tTIQX',  // TCP05740 — portrait shot for phones
+    coverFocus: '70% 55%',                                   // which part of the desktop photo stays in view
+    coverTeasers: [
+      { kicker: 'The Proposal', line: 'How one ordinary evening became forever' },
+      { kicker: 'Haldi to Sangeet', line: 'Inside the most colourful week of the year' },
+      { kicker: 'Muhurtham', line: '11:48 AM — the moment that changes everything' },
+    ],
+
+    // ---- Chapter 01: Editor's Note & Our Story ----
+    storyKicker: "A Letter from the Editors",
+    storyHeadline: 'Two stories, one beautiful chapter.',
+    storyParagraphs: [
+      "It began the way the best stories do — quietly, without warning. A conversation that ran longer than planned, a laugh that felt familiar, and the slow realisation that some people simply feel like home.",
+      "Through long calls, shared playlists, family dinners and a hundred small adventures, we found a rhythm that was entirely our own. Every season taught us something new about patience, joy and choosing each other.",
+      "Now, surrounded by the people we love most, we're writing the next page in Warangal. This issue is our invitation — to celebrate, to dance, and to be part of the story.",
+    ],
+    pullQuote: 'Some people simply feel like home.',
+    pullQuoteBy: '— Anusha & Sarwesh',
+    storySignoff: 'With love, A & S',
+    collageImages: [
+      '1FQmba2E-7CJx1_noqaASAflI9vhnMcxD',  // TCP04641
+      '1cldNyKu3EE_W6gHI07nPKBEzcJRVP7cg',  // TCP05779
+      '1YOpFE6uA8k4NAMAZVI0vhN4Hb8Cp9cVM',  // TCP04581
+      '1wybDDdknt-rj0uwJzSI0lFIt_gC1SH7d',  // TCP05816
+    ],
+
+    // ---- Chapter 02: Feature Films ----
+    // youtubeId: just the video ID. poster: cover photo shown before play (Drive ID/link or URL;
+    // leave it out to use YouTube's own thumbnail).
+    films: [
+      { youtubeId: 'wgcTXmuOTYQ', poster: '19qS1gQiHQB2rc84JqS_qfDXBTgn76iON', // TCP06036
+        title: 'The Engagement Teaser', caption: 'A first glimpse: golden hour, stolen glances and a promise of everything still to come.' },
+      { youtubeId: '_DkQosipS3o', poster: '1PoD4xTN6Rj8OvoCVzJ2vIoSaXoWce-Zd', // TCP04231
+        title: 'The Engagement — Traditional Film', caption: 'The full ceremony: blessings from our families, the garland exchange and the rings that made it official.' },
+      // { youtubeId: 'YOUR_THIRD_VIDEO_ID', poster: '1-Vad1ThCaudgLlUOIZIEvJCN0pP3H4Vf', // TCP04563
+      //   title: 'The Final Cut', caption: 'Add a third film by uncommenting these two lines.' },
+    ],
+
+    // ---- Chapter 03: The Wedding Week ----
+    // `day` groups cards into tabs. `mapUrl` can be any Google Maps link.
+    events: [
+      {
+        name: 'Haldi',
+        day: 'Dec 11',
+        date: 'Friday, December 11th',
+        time: '11:00 AM',
+        venue: 'Mango Farm Stay Resort',
+        dressCode: 'Yellow & Florals',
+        description: 'A sun-drenched morning of turmeric, marigolds and laughter.',
+        mapUrl: 'https://maps.app.goo.gl/UEzqyV2wbSUGwGtv5',
+      },
+      {
+        name: 'Sangeet',
+        day: 'Dec 11',
+        date: 'Friday, December 11th',
+        time: '7:00 PM',
+        venue: 'Mango Farm Stay Resort',
+        dressCode: 'Glam Indo-Western',
+        description: 'An evening of music, choreography and dancing into the night.',
+        mapUrl: 'https://maps.app.goo.gl/UEzqyV2wbSUGwGtv5',
+      },
+      {
+        name: 'Wedding Ceremony',
+        day: 'Dec 13',
+        date: 'Sunday, December 13th',
+        time: '11:48 AM',
+        venue: 'Nani Gardens, Warangal',
+        dressCode: 'Traditional Silks',
+        description: 'The muhurtham — sacred vows before family, friends and fire.',
+        mapUrl: 'https://maps.app.goo.gl/tB4SYuZUcK8Zy2in9',
+      },
+    ],
+
+    // ---- Chapter 04: Lookbook (bw: true = starts black & white, colour on hover) ----
+    gallery: [
+      { src: '1afK3pXGBaUHa8azy3sswf48jGcoO60IK', caption: 'Getting ready', bw: false },          // TCP04236
+      { src: '1Oz-Sebp6UUhMqoE3XT0lF4zMi8Lr94vI', caption: 'Swept off her feet', bw: false },     // TCP05736
+      { src: '1BPFqYT1MpL3xoLaNdl7LvEbD-LrP_lPd', caption: 'A twirl in vermilion', bw: true },    // TCP04376
+      { src: '14r_hHkgxVdthEPKiTjb7_8EYZsUN6kow', caption: 'With folded hands', bw: false },      // TCP05251
+      { src: '1nA8Dz6jNhfG7GCHgJTH4yIMM3Urf0ol9', caption: 'The groom', bw: true },               // TCP04511
+      { src: '1zdu9hnk8CDCm-YMPD_kugahmQRPiGnba', caption: 'Pure joy', bw: false },               // TCP04334
+      { src: '1N_nZ5tVSLBcVZFXs3TkiBma_52ORklBa', caption: 'The garland exchange', bw: false },   // TCP05214
+      { src: '1eMkBORxewU6FoiyKssp4SkOg0ti9oyAi', caption: 'In mint & silver', bw: true },        // TCP05902
+      { src: '1iK1fXrZNOJ0kHHnm1Det3Llbxw8LOL7G', caption: 'Side by side', bw: false },           // TCP04665
+      { src: '1vn897nOYQLSzUuCX3oaANq6cl-irF7fi', caption: 'Golden hour', bw: false },            // TCP06049
+      { src: '1FCArIscrPkw1KsGgVd7rHp6GoK0AaVdz', caption: 'Mehendi & bangles', bw: false },      // TCP04405
+      { src: '1pTi7eqwWIMggr8IcEwz2DkWu-jh9ZuXw', caption: 'The ring', bw: false },               // TCP05194
+      { src: '1o8xKfi6trLSy9GUjbZr1Rks2uDOeKNS3', caption: 'Ivory & ease', bw: true },            // TCP05983
+      { src: '1Ikgffi8YdfgQ7j2PsCynmX0E8IVrcoBi', caption: 'Walk with me', bw: false },           // TCP05672
+    ],
+
+    // ---- Back Cover ----
+    // RSVP via WhatsApp: number with country code, digits only (e.g. 919876543210).
+    // Leave empty to open WhatsApp without a pre-selected contact.
+    rsvpWhatsAppNumber: '',
+    rsvpMessage: "Hi! I'd love to RSVP for Anusha & Sarwesh's wedding.",
+    shareMessage: "You're invited! Read The Wedding Issue — Anusha & Sarwesh, Dec 13th, Warangal:",
+    countdownDoneText: 'Just married.',
+    signoff: 'Thank you for being part of our story.',
+  };
+  /* ===================== END OF EDITABLE CONTENT ===================== */
+
+
+  // ---------- Helpers ----------
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const imgFallback = "this.onerror=null;this.removeAttribute('src');this.classList.add('img-fallback')";
+
+  // Turn a Drive file ID / share link into a fast, resized image URL; leave other URLs untouched.
+  function driveId(s = '') {
+    const m = s.match(/\/d\/([\w-]{20,})/) || s.match(/[?&]id=([\w-]{20,})/);
+    if (m) return m[1];
+    return /^[\w-]{20,}$/.test(s) ? s : null;
+  }
+  function photo(src, width = 1600) {
+    const id = driveId(src);
+    return id ? `https://lh3.googleusercontent.com/d/${id}=w${width}` : src;
+  }
+
+  // ---------- Simple text bindings ----------
+  const bindings = { ...CONFIG, namesDisplay: `${CONFIG.partner1} <span class="not-italic text-gold">&amp;</span> ${CONFIG.partner2}` };
+  document.querySelectorAll('[data-bind]').forEach(el => {
+    const key = el.dataset.bind;
+    if (key === 'namesDisplay') el.innerHTML = `${esc(CONFIG.partner1)} <span class="not-italic text-gold">&amp;</span> ${esc(CONFIG.partner2)}`;
+    else if (bindings[key] != null) el.textContent = bindings[key];
+  });
+  document.title = `${CONFIG.masthead} — ${CONFIG.partner1} & ${CONFIG.partner2}`;
+
+  // ---------- Nav ----------
+  const chapters = [
+    { id: 'story', label: "Our Story" },
+    { id: 'films', label: 'Films' },
+    { id: 'week', label: 'Wedding Week' },
+    { id: 'lookbook', label: 'Lookbook' },
+    { id: 'rsvp', label: 'RSVP' },
+  ];
+  $('#nav-links').innerHTML = chapters.map(c => `<li><a class="nav-link" href="#${c.id}">${c.label}</a></li>`).join('');
+  $('#mobile-links').innerHTML = chapters.map((c, i) => `<li><a class="flex items-center justify-between py-4" href="#${c.id}"><span class="nav-link">${c.label}</span><span class="font-display text-xs italic normal-case tracking-normal text-gold">${String(i + 1).padStart(2, '0')}</span></a></li>`).join('');
+
+  const nav = $('#nav'), menuBtn = $('#menu-btn'), mobileMenu = $('#mobile-menu');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.6 || !mobileMenu.classList.contains('hidden'));
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  function setMenu(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    $('#icon-open').classList.toggle('hidden', open);
+    $('#icon-close').classList.toggle('hidden', !open);
+    onScroll();
+  }
+  menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+  mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+  // Active chapter highlight
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  chapters.forEach(c => navObserver.observe(document.getElementById(c.id)));
+
+  // ---------- Cover ----------
+  const coverImg = $('#cover-img');
+  coverImg.src = photo(CONFIG.coverImage, 2400);
+  coverImg.style.objectPosition = CONFIG.coverFocus || 'center';
+  if (CONFIG.coverImageMobile) $('#cover-src-mobile').srcset = photo(CONFIG.coverImageMobile, 1200);
+  else $('#cover-src-mobile').remove();
+  coverImg.onerror = () => coverImg.remove();
+  const mobileCover = window.matchMedia('(max-width: 767px)');
+  const setCoverPos = () => { coverImg.style.objectPosition = mobileCover.matches && CONFIG.coverImageMobile ? 'center' : (CONFIG.coverFocus || 'center'); };
+  mobileCover.addEventListener('change', setCoverPos); setCoverPos();
+  $('#cover-teasers').innerHTML = CONFIG.coverTeasers.map((t, i) => `
+    <li class="reveal reveal-delay-${i + 1} border-l border-gold pl-4">
+      <p class="text-[10px] uppercase tracking-[0.35em] text-gold">${esc(t.kicker)}</p>
+      <p class="mt-1 font-serif text-lg leading-snug sm:text-2xl">${esc(t.line)}</p>
+    </li>`).join('');
+
+  // ---------- Chapter 01 ----------
+  $('#story-body').innerHTML = CONFIG.storyParagraphs.map((p, i) => `<p class="${i === 0 ? 'dropcap' : ''}">${esc(p)}</p>`).join('');
+  const collagePos = [
+    'left-0 top-0 w-[58%] aspect-[4/5] z-10',
+    'right-0 top-[8%] w-[40%] aspect-square z-20 shadow-2xl',
+    'left-[10%] bottom-0 w-[44%] aspect-[4/5] z-30 shadow-2xl',
+    'right-[4%] bottom-[6%] w-[42%] aspect-[8/7] z-20',
+  ];
+  $('#collage').innerHTML = CONFIG.collageImages.slice(0, 4).map((src, i) => `
+    <div class="absolute ${collagePos[i]} overflow-hidden bg-[#EDE6DA] ${i === 2 ? 'ring-8 ring-ivory' : ''}">
+      <img src="${esc(photo(src, 900))}" alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover ${i % 2 ? '' : 'grayscale'} transition duration-700 hover:grayscale-0" onerror="${imgFallback}">
+    </div>`).join('') +
+    `<span class="absolute -bottom-8 right-0 z-40 font-display text-sm italic text-gold">Est. ${new Date(CONFIG.weddingDateTime).getFullYear()}</span>`;
+
+  // ---------- Chapter 02 ----------
+  $('#films-grid').innerHTML = CONFIG.films.map((f, i) => `
+    <article class="reveal grid gap-5 sm:gap-8 ${i % 2 ? 'lg:grid-cols-[1fr_2fr]' : 'lg:grid-cols-[2fr_1fr]'} lg:items-center">
+      <div class="${i % 2 ? 'lg:order-2' : ''} film-frame relative aspect-video w-full overflow-hidden bg-black ring-1 ring-white/10">
+        <button type="button" class="film-play group absolute inset-0 h-full w-full cursor-pointer" data-film="${i}" aria-label="Play film: ${esc(f.title)}">
+          <img src="${esc(f.poster ? photo(f.poster, 1600) : `https://i.ytimg.com/vi/${encodeURIComponent(f.youtubeId)}/maxresdefault.jpg`)}" alt="" loading="lazy" referrerpolicy="no-referrer"
+            class="absolute inset-0 h-full w-full object-cover transition duration-[1.4s] ease-out group-hover:scale-105" onerror="${imgFallback}">
+          <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30 transition duration-500 group-hover:from-black/60"></span>
+          <span class="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-black/20 backdrop-blur-sm transition duration-500 group-hover:scale-110 group-hover:border-gold group-hover:bg-gold sm:h-20 sm:w-20">
+            <svg class="ml-1 h-6 w-6 text-white sm:h-7 sm:w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          </span>
+          <span class="absolute bottom-3 left-4 text-[10px] font-medium uppercase tracking-[0.3em] text-white/80 sm:bottom-5 sm:left-6">▶ Play film</span>
+        </button>
+      </div>
+      <div class="${i % 2 ? 'lg:order-1' : ''}">
+        <p class="font-display text-sm italic text-gold">Film ${String(i + 1).padStart(2, '0')}</p>
+        <h3 class="mt-2 font-display text-2xl sm:mt-3 sm:text-4xl">${esc(f.title)}</h3>
+        <div class="my-4 h-px w-16 bg-gold sm:my-5"></div>
+        <p class="font-serif text-lg leading-relaxed text-white/70">${esc(f.caption)}</p>
+      </div>
+    </article>`).join('');
+
+  // Swap the poster for the YouTube player when tapped
+  $('#films-grid').addEventListener('click', e => {
+    const btn = e.target.closest('.film-play'); if (!btn) return;
+    const f = CONFIG.films[+btn.dataset.film];
+    const iframe = document.createElement('iframe');
+    iframe.className = 'absolute inset-0 h-full w-full';
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.youtubeId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    iframe.title = f.title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    btn.replaceWith(iframe);
+  });
+
+  // ---------- Chapter 03 ----------
+  const days = ['All', ...new Set(CONFIG.events.map(e => e.day))];
+  const tabs = $('#tabs');
+  tabs.innerHTML = days.map((d, i) => `
+    <button role="tab" class="tab-btn shrink-0 border-b border-transparent py-2 text-charcoal/50 transition hover:text-charcoal" aria-selected="${i === 0}" data-day="${esc(d)}">${d === 'All' ? 'All Events' : esc(d)}</button>`).join('');
+
+  function renderEvents(day) {
+    const list = CONFIG.events.filter(e => day === 'All' || e.day === day);
+    $('#events-grid').innerHTML = list.map((e, i) => {
+      const [mon, num] = e.day.split(' ');
+      return `
+      <article class="group flex flex-col border border-charcoal/10 bg-white/60 p-6 transition sm:p-8 duration-500 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_20px_50px_-20px_rgba(26,26,26,.25)]" style="animation: fadeUp .6s ${i * 0.08}s both">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="font-display text-5xl leading-none sm:text-6xl">${esc(num || '')}</p>
+            <p class="mt-1 text-[11px] uppercase tracking-[0.3em] text-charcoal/50">${esc(mon || e.day)}</p>
+          </div>
+          <span class="border border-gold/60 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8a6c32]">${esc(e.dressCode)}</span>
+        </div>
+        <h3 class="mt-6 font-display text-[1.75rem] leading-tight sm:mt-10 sm:text-3xl">${esc(e.name)}</h3>
+        <p class="mt-3 font-serif text-lg italic leading-snug text-charcoal/70">${esc(e.description || '')}</p>
+        <dl class="mt-8 space-y-3 border-t border-charcoal/10 pt-6 text-sm">
+          <div class="flex justify-between gap-4"><dt class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">Date</dt><dd class="text-right">${esc(e.date)}</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">Time</dt><dd class="text-right font-medium">${esc(e.time)}</dd></div>
+          <div class="flex justify-between gap-4"><dt class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">Venue</dt><dd class="text-right">${esc(e.venue)}</dd></div>
+        </dl>
+        <a href="${esc(e.mapUrl)}" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 py-2 pt-6 text-[11px] sm:pt-8 font-semibold uppercase tracking-[0.3em] text-charcoal transition group-hover:text-gold">
+          View Map <span class="transition group-hover:translate-x-1">→</span>
+        </a>
+      </article>`;
+    }).join('');
+  }
+  tabs.addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn'); if (!btn) return;
+    tabs.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', b === btn));
+    renderEvents(btn.dataset.day);
+  });
+  const fadeStyle = document.createElement('style');
+  fadeStyle.textContent = '@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){#events-grid article{animation:none!important}}';
+  document.head.appendChild(fadeStyle);
+  renderEvents('All');
+
+  // ---------- Chapter 04 ----------
+  $('#gallery').innerHTML = CONFIG.gallery.map((g, i) => `
+    <figure class="masonry-item reveal ${g.bw ? 'bw' : 'clr'} group relative cursor-zoom-in overflow-hidden bg-[#EDE6DA]" data-index="${i}" tabindex="0" role="button" aria-label="Open photo: ${esc(g.caption)}">
+      <img src="${esc(photo(g.src, 900))}" alt="${esc(g.caption)}" loading="lazy" referrerpolicy="no-referrer" class="block w-full min-h-[140px] sm:min-h-[200px]" onerror="${imgFallback}">
+      <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/60 to-transparent p-3 font-serif text-sm italic sm:p-5 sm:text-lg text-white opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">${esc(g.caption)}</figcaption>
+    </figure>`).join('');
+
+  // Lightbox
+  const lb = $('#lightbox'), lbImg = $('#lb-img');
+  let lbIndex = 0, lastFocus = null;
+  function showLb(i) {
+    lbIndex = (i + CONFIG.gallery.length) % CONFIG.gallery.length;
+    const g = CONFIG.gallery[lbIndex];
+    lbImg.src = photo(g.src, 2000); lbImg.alt = g.caption;
+    $('#lb-caption').textContent = g.caption;
+    $('#lb-count').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(CONFIG.gallery.length).padStart(2, '0')}`;
+  }
+  function openLb(i) { lastFocus = document.activeElement; showLb(i); lb.classList.remove('hidden-lb'); document.body.style.overflow = 'hidden'; $('#lb-close').focus(); }
+  function closeLb() { lb.classList.add('hidden-lb'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
+  $('#gallery').addEventListener('click', e => { const f = e.target.closest('[data-index]'); if (f) openLb(+f.dataset.index); });
+  $('#gallery').addEventListener('keydown', e => { const f = e.target.closest('[data-index]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(+f.dataset.index); } });
+  $('#lb-close').onclick = closeLb;
+  $('#lb-prev').onclick = () => showLb(lbIndex - 1);
+  $('#lb-next').onclick = () => showLb(lbIndex + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (lb.classList.contains('hidden-lb')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') showLb(lbIndex - 1);
+    if (e.key === 'ArrowRight') showLb(lbIndex + 1);
+  });
+  let touchX = null;
+  lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) showLb(lbIndex + (dx < 0 ? 1 : -1));
+    touchX = null;
+  });
+
+  // ---------- Back Cover: countdown ----------
+  const target = new Date(CONFIG.weddingDateTime).getTime();
+  const units = [['days', 'Days'], ['hours', 'Hours'], ['minutes', 'Minutes'], ['seconds', 'Seconds']];
+  $('#countdown').innerHTML = units.map(([k, label]) => `
+    <div class="px-1 sm:px-2">
+      <p class="countdown-num font-display text-[2rem] leading-none sm:text-6xl md:text-7xl" id="cd-${k}">00</p>
+      <p class="mt-3 text-[9px] uppercase tracking-[0.12em] text-white/50 sm:text-[10px] sm:tracking-[0.3em]">${label}</p>
+    </div>`).join('');
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      $('#countdown').classList.add('hidden');
+      const done = $('#countdown-done'); done.textContent = CONFIG.countdownDoneText; done.classList.remove('hidden');
+      clearInterval(timer); return;
+    }
+    const vals = {
+      days: Math.floor(diff / 864e5),
+      hours: Math.floor(diff / 36e5) % 24,
+      minutes: Math.floor(diff / 6e4) % 60,
+      seconds: Math.floor(diff / 1e3) % 60,
+    };
+    units.forEach(([k]) => { $(`#cd-${k}`).textContent = String(vals[k]).padStart(2, '0'); });
+  }
+  const timer = setInterval(tick, 1000); tick();
+
+  // ---------- Back Cover: RSVP & share ----------
+  const pageUrl = location.protocol.startsWith('http') ? location.href.split('#')[0] : '';
+  $('#rsvp-btn').href = `https://wa.me/${CONFIG.rsvpWhatsAppNumber.replace(/\D/g, '')}?text=${encodeURIComponent(CONFIG.rsvpMessage)}`;
+  $('#share-btn').href = `https://wa.me/?text=${encodeURIComponent(`${CONFIG.shareMessage} ${pageUrl}`.trim())}`;
+  $('#copy-btn').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); e.target.textContent = 'Link copied ✓'; }
+    catch { e.target.textContent = 'Copy failed'; }
+    setTimeout(() => (e.target.textContent = 'Copy link'), 2000);
+  });
+
+  // ---------- Scroll reveal ----------
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
