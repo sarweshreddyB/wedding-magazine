@@ -10,7 +10,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Anusha Weds Sarwesh — The Forever Issue" />
   <meta property="og:description" content="You're invited! December 13th, 2026 · Warangal." />
-  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1JOVslnTs3tsu45Lhh_CVOnpeeQgp-_uK=w1200" />
+  <meta property="og:image" content="https://sarweshreddyb.github.io/wedding-magazine/images/lg/TCP05698.jpg" />
   <meta property="og:url" content="https://sarweshreddyb.github.io/wedding-magazine/" />
 
   <!-- Hide the page until content is filled in (failsafe reveal after 3s) -->
@@ -19,8 +19,8 @@
     setTimeout(function () { document.documentElement.classList.remove('js-loading'); }, 3000);
   </script>
   <!-- Start downloading the cover photo immediately -->
-  <link rel="preload" as="image" href="https://lh3.googleusercontent.com/d/1JOVslnTs3tsu45Lhh_CVOnpeeQgp-_uK=w2400" media="(min-width: 768px)" />
-  <link rel="preload" as="image" href="https://lh3.googleusercontent.com/d/1GrwouRxeqYOZ4iVc2GjMz6yYA75tTIQX=w1200" media="(max-width: 767px)" />
+  <link rel="preload" as="image" href="images/lg/TCP05698.jpg" media="(min-width: 768px)" />
+  <link rel="preload" as="image" href="images/TCP05740.jpg" media="(max-width: 767px)" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -352,13 +352,13 @@
     weddingDateTime: '2026-12-13T11:48:00+05:30',
 
     // ---- PHOTOS ----
-    // Any image field accepts: a Google Drive file ID, a Drive share link
-    // (https://drive.google.com/file/d/<ID>/view), or any normal image URL.
-    // Drive files must be shared as "Anyone with the link".
+    // Photos are stored in this repo: images/NAME.jpg (900px) + images/lg/NAME.jpg (1800px).
+    // Any image field also accepts a Google Drive file ID, a Drive share link
+    // (https://drive.google.com/file/d/<ID>/view, shared as "Anyone with the link"), or any image URL.
 
     // ---- Cover ----
-    coverImage: '1JOVslnTs3tsu45Lhh_CVOnpeeQgp-_uK',        // TCP05698 — wide shot for desktop
-    coverImageMobile: '1GrwouRxeqYOZ4iVc2GjMz6yYA75tTIQX',  // TCP05740 — portrait shot for phones
+    coverImage: 'images/TCP05698.jpg',        // TCP05698 — wide shot for desktop
+    coverImageMobile: 'images/TCP05740.jpg',  // TCP05740 — portrait shot for phones
     coverFocus: '70% 55%',                                   // which part of the desktop photo stays in view
     coverTeasers: [
       { kicker: 'Since 2011', line: 'From childhood glances to forever' },
@@ -400,19 +400,19 @@
       'Anusha & Sarwesh — always, and together.',
     ],
     collageImages: [
-      '1FQmba2E-7CJx1_noqaASAflI9vhnMcxD',  // TCP04641
-      '1cldNyKu3EE_W6gHI07nPKBEzcJRVP7cg',  // TCP05779
-      '1YOpFE6uA8k4NAMAZVI0vhN4Hb8Cp9cVM',  // TCP04581
-      '1wybDDdknt-rj0uwJzSI0lFIt_gC1SH7d',  // TCP05816
+      'images/TCP04641.jpg',  // TCP04641
+      'images/TCP05779.jpg',  // TCP05779
+      'images/TCP04581.jpg',  // TCP04581
+      'images/TCP05816.jpg',  // TCP05816
     ],
 
     // ---- Chapter 02: Feature Films ----
     // youtubeId: just the video ID. poster: cover photo shown before play (Drive ID/link or URL;
     // leave it out to use YouTube's own thumbnail).
     films: [
-      { youtubeId: 'wgcTXmuOTYQ', poster: '19qS1gQiHQB2rc84JqS_qfDXBTgn76iON', // TCP06036
+      { youtubeId: 'wgcTXmuOTYQ', poster: 'images/TCP06036.jpg', // TCP06036
         title: 'The Engagement Teaser', caption: 'A first glimpse: golden hour, stolen glances and a promise of everything still to come.' },
-      { youtubeId: '_DkQosipS3o', poster: '1PoD4xTN6Rj8OvoCVzJ2vIoSaXoWce-Zd', // TCP04231
+      { youtubeId: '_DkQosipS3o', poster: 'images/TCP04231.jpg', // TCP04231
         title: 'The Engagement — Traditional Film', caption: 'The full ceremony: blessings from our families, the garland exchange and the rings that made it official.' },
       // { youtubeId: 'YOUR_THIRD_VIDEO_ID', poster: '1-Vad1ThCaudgLlUOIZIEvJCN0pP3H4Vf', // TCP04563
       //   title: 'The Final Cut', caption: 'Add a third film by uncommenting these two lines.' },
@@ -480,43 +480,43 @@
 
     // ---- Chapter 04: Lookbook (bw: true = starts black & white, colour on hover) ----
     gallery: [
-      { src: '1afK3pXGBaUHa8azy3sswf48jGcoO60IK', caption: 'Getting ready', bw: false },          // TCP04236
-      { src: '1Oz-Sebp6UUhMqoE3XT0lF4zMi8Lr94vI', caption: 'Swept off her feet', bw: false },     // TCP05736
-      { src: '1BPFqYT1MpL3xoLaNdl7LvEbD-LrP_lPd', caption: 'A twirl in vermilion', bw: true },    // TCP04376
-      { src: '14r_hHkgxVdthEPKiTjb7_8EYZsUN6kow', caption: 'With folded hands', bw: false },      // TCP05251
-      { src: '1nA8Dz6jNhfG7GCHgJTH4yIMM3Urf0ol9', caption: 'The groom', bw: true },               // TCP04511
-      { src: '1zdu9hnk8CDCm-YMPD_kugahmQRPiGnba', caption: 'Pure joy', bw: false },               // TCP04334
-      { src: '1N_nZ5tVSLBcVZFXs3TkiBma_52ORklBa', caption: 'The garland exchange', bw: false },   // TCP05214
-      { src: '1eMkBORxewU6FoiyKssp4SkOg0ti9oyAi', caption: 'In mint & silver', bw: true },        // TCP05902
-      { src: '1iK1fXrZNOJ0kHHnm1Det3Llbxw8LOL7G', caption: 'Side by side', bw: false },           // TCP04665
-      { src: '1vn897nOYQLSzUuCX3oaANq6cl-irF7fi', caption: 'Golden hour', bw: false },            // TCP06049
-      { src: '1FCArIscrPkw1KsGgVd7rHp6GoK0AaVdz', caption: 'Mehendi & bangles', bw: false },      // TCP04405
-      { src: '1pTi7eqwWIMggr8IcEwz2DkWu-jh9ZuXw', caption: 'The ring', bw: false },               // TCP05194
-      { src: '1o8xKfi6trLSy9GUjbZr1Rks2uDOeKNS3', caption: 'Ivory & ease', bw: true },            // TCP05983
-      { src: '1Ikgffi8YdfgQ7j2PsCynmX0E8IVrcoBi', caption: 'Walk with me', bw: false },           // TCP05672
+      { src: 'images/TCP04236.jpg', caption: 'Getting ready', bw: false },          // TCP04236
+      { src: 'images/TCP05736.jpg', caption: 'Swept off her feet', bw: false },     // TCP05736
+      { src: 'images/TCP04376.jpg', caption: 'A twirl in vermilion', bw: true },    // TCP04376
+      { src: 'images/TCP05251.jpg', caption: 'With folded hands', bw: false },      // TCP05251
+      { src: 'images/TCP04511.jpg', caption: 'The groom', bw: true },               // TCP04511
+      { src: 'images/TCP04334.jpg', caption: 'Pure joy', bw: false },               // TCP04334
+      { src: 'images/TCP05214.jpg', caption: 'The garland exchange', bw: false },   // TCP05214
+      { src: 'images/TCP05902.jpg', caption: 'In mint & silver', bw: true },        // TCP05902
+      { src: 'images/TCP04665.jpg', caption: 'Side by side', bw: false },           // TCP04665
+      { src: 'images/TCP06049.jpg', caption: 'Golden hour', bw: false },            // TCP06049
+      { src: 'images/TCP04405.jpg', caption: 'Mehendi & bangles', bw: false },      // TCP04405
+      { src: 'images/TCP05194.jpg', caption: 'The ring', bw: false },               // TCP05194
+      { src: 'images/TCP05983.jpg', caption: 'Ivory & ease', bw: true },            // TCP05983
+      { src: 'images/TCP05672.jpg', caption: 'Walk with me', bw: false },           // TCP05672
     ],
 
     // ---- The Engagement album (1 May 2026) — same format as the gallery above ----
     engagementTitle: 'The Engagement',
     engagementIntro: '1st May 2026 — garlands, rings and the blessings of both our families.',
     engagementGallery: [
-      { src: '1c5VeUILh35O55_Hm6MZi0WKQlIEd75hM', caption: 'The bride, getting ready', bw: false },   // TCP04262
-      { src: '1a-H2UiFED7SK7QOcEX2uOgWvgXk9AIww', caption: 'Radiant', bw: false },                    // TCP04954
-      { src: '10nMN3ADBCICu0QyAWDmxHdFjWT8a9F_B', caption: 'Stolen smiles', bw: true },               // TCP04651
-      { src: '1Uk6RPzJdVLz7yUSjlY6zCNd7xGWq8t_z', caption: 'Beneath Shiva & Parvathi', bw: false },        // TCP04564
-      { src: '1uP7bAkBlCw5ytvLFvU-pXo-Rm21dW5Yv', caption: 'Sarwesh, with family', bw: false },
-      { src: '1tWCNEUQWKvwX1oed8v0pvMHpI7spzTP9', caption: 'Shared laughter', bw: false },            // TCP04967
-      { src: '1PSMOcKH3Ru6ER_e5CkQMB2oxjK8O6Osv', caption: 'Jasmine & rose garlands', bw: false },    // TCP05204
-      { src: '1r9lKOMKALFSoXQwMsAqG452MDH9rt81K', caption: 'Exchanging garlands', bw: false },        // TCP05244
-      { src: '17o8HtP9lxj6eHK5hBuSth7cibphqtILg', caption: 'Seeking blessings', bw: false },          // TCP05269
-      { src: '1lvYqA1j_rBIdrX8wBNGJOA8DJ40Ue-wH', caption: 'The ring exchange', bw: true },           // TCP05458
-      { src: '1FPycvmlcqt4tBTEVreDW0V3IQDX3FAVu', caption: 'Forehead to forehead', bw: true },        // TCP05507
-      { src: '1fDSKE0UUWkG6akWX15TAu40v2VP2Cez3', caption: 'A shower of petals', bw: false },         // TCP05477
-      { src: '1ZKDOxsfQvF_JamhKI4Zo7RDFT1aZ0lp5', caption: 'Show us the rings!', bw: false },         // TCP05524
-      { src: '1AiSHtpon8GZ5ldMMCmuU3qQQJ-Jrncas', caption: 'Forever, on her finger', bw: false },     // TCP05551
-      { src: '1WCL9C1Rzcyy6BiKNdKJR3CDsENH1Br5X', caption: 'Officially us', bw: false },              // TCP05437
-      { src: '1SajkQlydfCHqklByw3sYeYdkwkDWe0W8', caption: 'Little ones, big day', bw: false },       // TCP05333
-      { src: '1k5gT6oL081fvgJ2yUpapORlym5iWkyhU', caption: 'Walking into forever', bw: true },        // TCP05631
+      { src: 'images/TCP04262.jpg', caption: 'The bride, getting ready', bw: false },   // TCP04262
+      { src: 'images/TCP04954.jpg', caption: 'Radiant', bw: false },                    // TCP04954
+      { src: 'images/TCP04651.jpg', caption: 'Stolen smiles', bw: true },               // TCP04651
+      { src: 'images/TCP04564.jpg', caption: 'Beneath Shiva & Parvathi', bw: false },        // TCP04564
+      { src: 'images/engagement-family.jpg', caption: 'Sarwesh, with family', bw: false },
+      { src: 'images/TCP04967.jpg', caption: 'Shared laughter', bw: false },            // TCP04967
+      { src: 'images/TCP05204.jpg', caption: 'Jasmine & rose garlands', bw: false },    // TCP05204
+      { src: 'images/TCP05244.jpg', caption: 'Exchanging garlands', bw: false },        // TCP05244
+      { src: 'images/TCP05269.jpg', caption: 'Seeking blessings', bw: false },          // TCP05269
+      { src: 'images/TCP05458.jpg', caption: 'The ring exchange', bw: true },           // TCP05458
+      { src: 'images/TCP05507.jpg', caption: 'Forehead to forehead', bw: true },        // TCP05507
+      { src: 'images/TCP05477.jpg', caption: 'A shower of petals', bw: false },         // TCP05477
+      { src: 'images/TCP05524.jpg', caption: 'Show us the rings!', bw: false },         // TCP05524
+      { src: 'images/TCP05551.jpg', caption: 'Forever, on her finger', bw: false },     // TCP05551
+      { src: 'images/TCP05437.jpg', caption: 'Officially us', bw: false },              // TCP05437
+      { src: 'images/TCP05333.jpg', caption: 'Little ones, big day', bw: false },       // TCP05333
+      { src: 'images/TCP05631.jpg', caption: 'Walking into forever', bw: true },        // TCP05631
     ],
 
     // ---- Back Cover ----
@@ -544,7 +544,10 @@
   }
   function photo(src, width = 1600) {
     const id = driveId(src);
-    return id ? `https://lh3.googleusercontent.com/d/${id}=w${width}` : src;
+    if (id) return `https://lh3.googleusercontent.com/d/${id}=w${width}`;
+    // Local photos: images/NAME.jpg is 900px wide; images/lg/NAME.jpg is 1800px for the cover & lightbox
+    if (/^images\/[^/]+$/.test(src) && width > 1000) return src.replace('images/', 'images/lg/');
+    return src;
   }
 
   // ---------- Simple text bindings ----------
@@ -601,7 +604,7 @@
   const coverImg = $('#cover-img');
   coverImg.src = photo(CONFIG.coverImage, 2400);
   coverImg.style.objectPosition = CONFIG.coverFocus || 'center';
-  if (CONFIG.coverImageMobile) $('#cover-src-mobile').srcset = photo(CONFIG.coverImageMobile, 1200);
+  if (CONFIG.coverImageMobile) $('#cover-src-mobile').srcset = photo(CONFIG.coverImageMobile, 900);
   else $('#cover-src-mobile').remove();
   coverImg.onerror = () => coverImg.remove();
   const mobileCover = window.matchMedia('(max-width: 767px)');
