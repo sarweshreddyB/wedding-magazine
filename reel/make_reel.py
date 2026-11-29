@@ -119,11 +119,11 @@ def chapter(photo, kicker, line1, line2=None, dur=3.6, **kb):
     return photo_scene(dur, photo, els, grad=GRAD_SOFT, **kb)
 
 def montage():
-    shots = ['TCP04376.jpg', 'TCP05902.jpg', 'TCP06049.jpg', 'TCP05672.jpg']
-    dur, each = 3.2, 3.2 / 4
+    shots = ['TCP04376.jpg', 'TCP05736.jpg', 'TCP04954.jpg', 'TCP05507.jpg', 'TCP04651.jpg', 'TCP06049.jpg']
+    dur, each = 4.2, 0.7
     els = [Txt('twelve years in the making', DIDOT_I(70), WHITE, 1480, 0.2, dur=0.6)]
     def render(t):
-        i = min(int(t / each), 3)
+        i = min(int(t / each), len(shots) - 1)
         f = kenburns(shots[i], (t - i * each) / each, z0=1.04, z1=1.12); f.alpha_composite(GRAD_SOFT)
         for e in els: e.draw(f, t)
         return f
@@ -179,8 +179,8 @@ def endcard():
 
 SCENES = [
     cover(),
-    chapter('TCP05736.jpg', 'JULY  2011', 'Where it', 'all began', fy=0.4),
-    chapter('TCP05507.jpg', '22 . 01 . 2015', 'A promise,', 'for life', z0=1.1, z1=1.0, fy=0.35),
+    chapter('TCP04665.jpg', 'JULY  2011', 'Where it', 'all began', fy=0.45),
+    chapter('TCP04581.jpg', '22 . 01 . 2015', 'A promise,', 'for life', z0=1.1, z1=1.0, fy=0.4),
     chapter('TCP05551.jpg', '01 . 05 . 2026', 'Engaged', fy=0.45),
     montage(),
     week(),
