@@ -130,6 +130,8 @@
         <img id="cover-img" class="cover-img absolute inset-0 h-full w-full object-cover" alt="" referrerpolicy="no-referrer" fetchpriority="high" />
       </picture>
       <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/70"></div>
+      <!-- Phones: deeper fade at the bottom so names/date stay legible below the couple -->
+      <div class="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-black/85 via-black/50 to-transparent md:hidden"></div>
 
       <div class="relative z-10 flex flex-1 flex-col px-4 pt-20 sm:px-8 md:pt-28">
         <div class="mx-auto w-full max-w-7xl">
@@ -142,10 +144,10 @@
         </div>
 
         <div class="mx-auto mt-auto grid w-full max-w-7xl gap-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-10 md:grid-cols-12 md:items-end md:gap-10 md:pb-16">
-          <ul id="cover-teasers" class="order-3 space-y-4 border-t border-white/20 pt-6 md:order-none md:col-span-4 md:space-y-5 md:border-0 md:pt-0"></ul>
+          <ul id="cover-teasers" class="hidden md:col-span-4 md:block md:space-y-5"></ul>
           <div class="order-1 text-center md:order-none md:col-span-4">
             <p class="reveal font-sans text-[10px] uppercase tracking-[0.4em] text-gold">Exclusive</p>
-            <h2 class="reveal reveal-delay-1 mt-3 font-serif text-[2.75rem] font-light italic leading-[0.95] sm:text-6xl" data-bind="namesDisplay"></h2>
+            <h2 class="reveal reveal-delay-1 mt-2 font-serif text-[2.4rem] font-light italic leading-[0.95] [text-shadow:0_2px_18px_rgba(0,0,0,.45)] sm:mt-3 sm:text-6xl" data-bind="namesDisplay"></h2>
           </div>
           <div class="reveal reveal-delay-2 order-2 text-center md:order-none md:col-span-4 md:text-right">
             <p class="font-display text-2xl" data-bind="dateDisplay"></p>
@@ -154,6 +156,12 @@
         </div>
       </div>
     </section>
+
+    <!-- Phones only: cover lines in their own strip so they don't sit on the photo -->
+    <div class="bg-charcoal px-4 pb-10 pt-8 text-white md:hidden">
+      <p class="mb-5 text-center text-[10px] uppercase tracking-[0.4em] text-white/50">In this issue</p>
+      <ul id="cover-teasers-mobile" class="space-y-5"></ul>
+    </div>
 
     <!-- ============ CHAPTER 01 — EDITOR'S NOTE ============ -->
     <section id="story" class="px-4 py-16 sm:py-24 sm:px-8 md:py-36">
@@ -473,7 +481,7 @@
   const mobileCover = window.matchMedia('(max-width: 767px)');
   const setCoverPos = () => { coverImg.style.objectPosition = mobileCover.matches && CONFIG.coverImageMobile ? 'center' : (CONFIG.coverFocus || 'center'); };
   mobileCover.addEventListener('change', setCoverPos); setCoverPos();
-  $('#cover-teasers').innerHTML = CONFIG.coverTeasers.map((t, i) => `
+  $('#cover-teasers').innerHTML = $('#cover-teasers-mobile').innerHTML = CONFIG.coverTeasers.map((t, i) => `
     <li class="reveal reveal-delay-${i + 1} border-l border-gold pl-4">
       <p class="text-[10px] uppercase tracking-[0.35em] text-gold">${esc(t.kicker)}</p>
       <p class="mt-1 font-serif text-lg leading-snug sm:text-2xl">${esc(t.line)}</p>
